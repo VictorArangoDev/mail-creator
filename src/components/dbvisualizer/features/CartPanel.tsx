@@ -35,13 +35,14 @@ export function CartPanel() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           direction,
-          enviroment: selection,
+          environment: selection,
           changes: changes.map(c => ({
             tableName: c.definition.tableName,
             filterValue: c.filterValue,
             item: c.item,
             context: c.context,
           })),
+          
         }),
       });
       if (!res.ok) {
