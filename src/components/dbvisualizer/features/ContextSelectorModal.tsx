@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react';
-import { useContextStore } from '../../../compared/presentation/useContextStore'; 
+import { useContextStore } from '../../../compared/presentation/useContextStore';
+import { useEnvironmentStore } from '../../../compared/presentation/hooks/useEnvironmentStore';
 import { CustomerAutocomplete } from '../ui/CustomerAutocomplete';
-import type { CustomerOption, ProductOption } from '../../../compared/domain/ports/ICatalogRepository'; 
+import type { CustomerOption, ProductOption } from '../../../compared/domain/ports/ICatalogRepository';
 interface Props {
   onClose: () => void;
 }
 
 export function ContextSelectorModal({ onClose }: Props) {
   const { context, setCustomer, setProduct, setSubProduct, setResource } = useContextStore();
+  const sourceId = useEnvironmentStore(s => s.selection.sourceId);
 
   const [customer, setLocalCustomer] = useState<CustomerOption | null>(
     context.customer
@@ -33,10 +35,12 @@ export function ContextSelectorModal({ onClose }: Props) {
       setLocalProduct(null);
       return;
     }
-    fetch(`/api/catalogs/products?nit=${encodeURIComponent(customer.nit)}`)
+    fetch(
+      `/api/catalogs/products?nit=${encodeURIComponent(customer.nit)}&sourceId=${encodeURIComponent(sourceId)}`
+    )
       .then(r => r.json())
       .then(setProducts);
-  }, [customer]);
+  }, [customer, sourceId]);
 
   useEffect(() => {
     if (!product) {
@@ -47,9 +51,10 @@ export function ContextSelectorModal({ onClose }: Props) {
       return;
     }
 
+    const encodedSourceId = encodeURIComponent(sourceId);
     Promise.all([
-      fetch(`/api/catalogs/subproducts?productId=${product.productId}`).then(r => r.json()),
-      fetch(`/api/catalogs/resources?productId=${product.productId}`).then(r => r.json()),
+      fetch(`/api/catalogs/subproducts?productId=${product.productId}&sourceId=${encodedSourceId}`).then(r => r.json()),
+      fetch(`/api/catalogs/resources?productId=${product.productId}&sourceId=${encodedSourceId}`).then(r => r.json()),
     ]).then(([subs, res]) => {
       setSubProducts(Array.isArray(subs) ? subs : []);
       setResources(Array.isArray(res) ? res : []);
@@ -57,7 +62,7 @@ export function ContextSelectorModal({ onClose }: Props) {
       setSubProducts([]);
       setResources([]);
     });
-  }, [product]);
+  }, [product, sourceId]);
 
   const handleSave = () => {
     setCustomer(customer ? { nit: customer.nit, name: customer.name } : null);

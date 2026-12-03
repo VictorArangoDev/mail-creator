@@ -30,6 +30,7 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     const body: RequestBody = await request.json();
 
+
     // ---- Validaciones de entrada ----
     if (!body.changes || !Array.isArray(body.changes) || body.changes.length === 0) {
       return new Response(

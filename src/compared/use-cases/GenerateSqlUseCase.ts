@@ -8,9 +8,7 @@ import {
 interface GenerateOptions {
   direction?: 'TEST_TO_PROD' | 'PROD_TO_TEST';
   includeTransaction?: boolean;
-  /** Si true (por defecto) cada UPDATE valida que afecte exactamente 1 fila; si no, aborta con THROW. */
   validateRowCount?: boolean;
-  /** Configuración de entornos elegida por el usuario (default: MDEPYD01NEW → PROJECT5X). */
   environment?: {
     sourceId: string;
     targetId: string;
@@ -22,7 +20,6 @@ interface BuildOpts {
   validateRowCount: boolean;
 }
 
-/** Estructura interna que los builders usan. Compatible con lo que ya tenías. */
 interface ResolvedInstance {
   targetName: string;
   sourceName: string;
@@ -49,7 +46,6 @@ export class GenerateSqlUseCase {
 
     const opts: BuildOpts = { direction, validateRowCount };
 
-    // 1. Resolver entorno origen / destino
     const sourceEnv = getEnvironment(environment.sourceId);
     const targetEnv = getEnvironment(environment.targetId);
 
@@ -59,13 +55,11 @@ export class GenerateSqlUseCase {
       );
     }
 
-    // 2. Resolver alias del linked server según el destino
     const linkedServerAlias = getLinkedServerAlias(targetEnv.id);
     const sourcePrefix = linkedServerAlias
       ? `${linkedServerAlias}.${sourceEnv.database}.dbo`
       : '';
 
-    // 2.1 Formatear etiqueta del servidor (con IP si existe)
     const formatServerLabel = (env: { server: string; ip?: string; database: string }): string => {
       if (env.ip && env.ip !== env.server) {
         return `${env.server} (${env.ip}) [${env.database}]`;
@@ -73,7 +67,6 @@ export class GenerateSqlUseCase {
       return `${env.server} [${env.database}]`;
     };
 
-    // 3. Construir la instancia resuelta (AHORA usando formatServerLabel)
     const instance: ResolvedInstance = {
       targetName: formatServerLabel(targetEnv),      
       sourceName: formatServerLabel(sourceEnv),      
@@ -82,10 +75,7 @@ export class GenerateSqlUseCase {
       description: targetEnv.description,
       hasLinkedServer: !!linkedServerAlias,
     };
-    
 
-
-    // 4. Validar que si hay COMPOSITE_KEY, exista linked server
     const hasCompositeKeyChanges = changes.some(
       c => c.definition.updateStrategy === 'COMPOSITE_KEY'
     );
@@ -96,7 +86,6 @@ export class GenerateSqlUseCase {
       );
     }
 
-    // 5. Agrupar por tabla (ya no por instancia, porque ahora hay un único destino)
     const tableMap = new Map<string, PendingChange[]>();
     for (const change of changes) {
       if (!tableMap.has(change.definition.tableName)) {
@@ -105,7 +94,6 @@ export class GenerateSqlUseCase {
       tableMap.get(change.definition.tableName)!.push(change);
     }
 
-    // 6. Generar el script único
     const result = this.buildInstanceScript(instance, tableMap, opts, includeTransaction);
 
     return {
@@ -116,7 +104,7 @@ export class GenerateSqlUseCase {
         inserts: result.inserts,
         warnings: result.warnings,
         tables: tableMap.size,
-        instances: 1,   // ← ahora siempre 1 (un solo destino)
+        instances: 1,
       },
     };
   }
@@ -165,7 +153,12 @@ export class GenerateSqlUseCase {
         `BEGIN CATCH\n` +
         `    IF @@TRANCOUNT > 0\n` +
         `        ROLLBACK TRANSACTION;\n` +
-        `    THROW;\n` +
+        `\n` +
+        `    DECLARE @ErrMsg NVARCHAR(4000) = ERROR_MESSAGE();\n` +
+        `    DECLARE @ErrSev INT = ERROR_SEVERITY();\n` +
+        `    DECLARE @ErrState INT = ERROR_STATE();\n` +
+        `    RAISERROR(@ErrMsg, @ErrSev, @ErrState);\n` +
+        `    RETURN;\n` +
         `END CATCH;`
       );
     }
@@ -246,6 +239,7 @@ export class GenerateSqlUseCase {
       lines.push('    )');
       lines.push('    BEGIN');
       lines.push("        RAISERROR('El cliente no existe.', 16, 1);");
+      lines.push('        RETURN;'); 
       lines.push('    END');
     }
 
@@ -313,7 +307,7 @@ export class GenerateSqlUseCase {
 
     const columns = def.insertColumns ?? [def.filterColumn, def.keyColumn, ...def.valueColumns];
     const keys = this.matchKeys(def);
-    const src = `${instance.sourcePrefix}.${def.tableName}`;
+    const src = `ADMINCOM.dbo.${def.tableName}`;
 
     const rowFilters = inserts
       .map(change => {
@@ -358,7 +352,8 @@ export class GenerateSqlUseCase {
       lines.push(`          AND NOT (${naturalMatch})`);
       lines.push(`    )`);
       lines.push(`    BEGIN`);
-      lines.push(`        THROW 50003, 'Colisión de Id identity en ${def.tableName}: el Id ya existe en destino con otra llave natural.', 1;`);
+      lines.push(`        RAISERROR('Colisión de Id identity en ${def.tableName}: el Id ya existe en destino con otra llave natural.', 16, 1);`);
+      lines.push(`        RETURN;`);
       lines.push(`    END`);
       lines.push('');
     }
@@ -368,13 +363,13 @@ export class GenerateSqlUseCase {
       lines.push(`        SET IDENTITY_INSERT dbo.${def.tableName} ON;`);
       lines.push('');
     }
-    lines.push(`        INSERT INTO dbo.${def.tableName}`);
+    lines.push(`        INSERT INTO ADMINCOM.dbo.${def.tableName}`);
     lines.push(`        (`);
     lines.push(`            ${colList}`);
     lines.push(`        )`);
     lines.push(`        SELECT`);
     lines.push(`            ${selList}`);
-    lines.push(`        FROM ${src} S`);
+    lines.push(`        FROM ${instance.sourcePrefix}.${def.tableName} S`);
     lines.push(`        WHERE (${whereRows})`);
     lines.push(`          AND NOT EXISTS`);
     lines.push(`          (`);
@@ -391,7 +386,12 @@ export class GenerateSqlUseCase {
     if (useIdentityInsert) {
       lines.push(`        SET IDENTITY_INSERT dbo.${def.tableName} OFF;`);
     }
-    lines.push(`        THROW;`);
+
+    lines.push(`        DECLARE @ErrMsg_${def.tableName} NVARCHAR(4000) = ERROR_MESSAGE();`);
+    lines.push(`        DECLARE @ErrSev_${def.tableName} INT = ERROR_SEVERITY();`);
+    lines.push(`        DECLARE @ErrState_${def.tableName} INT = ERROR_STATE();`);
+    lines.push(`        RAISERROR(@ErrMsg_${def.tableName}, @ErrSev_${def.tableName}, @ErrState_${def.tableName});`);
+    lines.push(`        RETURN;`);
     lines.push(`    END CATCH;`);
 
     return lines.join('\n');
@@ -407,10 +407,14 @@ export class GenerateSqlUseCase {
   ): string {
     const { direction, validateRowCount } = opts;
 
+   
     const rowCountGuard = (label: string): string =>
       validateRowCount
         ? `    IF @@ROWCOUNT <> 1\n` +
-        `        THROW 50002, 'UPDATE afectó un número inesperado de filas en ${def.tableName} (${label.replace(/'/g, "''")}).', 1;`
+          `    BEGIN\n` +
+          `        RAISERROR('UPDATE afectó un número inesperado de filas en ${def.tableName} (${label.replace(/'/g, "''")}).', 16, 1);\n` +
+          `        RETURN;\n` +
+          `    END`
         : '';
 
     // ---- SIMPLE ----
