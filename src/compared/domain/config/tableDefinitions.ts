@@ -253,7 +253,7 @@ export const TABLE_DEFINITIONS: Record<string, TableDefinition> = {
     manualPlaceholder: 'Ej: 10900',          
     hasIdentity: true,
     identityColumn: 'TemplateId',
-    targetInstance: 'PROJECT5X',             
+    targetInstance: 'CADCORE',             
     insertColumns: [
       'TemplateId', 'Name', 'Description', 'Config', 'Visibility', 'Type',
       'CreateAt', 'UpdateAt', 'Format', 'Mjml', 'Thumbnail', 'FileSchema',

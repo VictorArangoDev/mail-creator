@@ -79,6 +79,12 @@ import Layout from "../layout/Layout.astro";
                   Id Plantilla <span class="text-rose-500">*</span>
                 </label>
                 <input class="block w-full px-3 py-2 sm:text-sm font-mono border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 bg-slate-50/50 focus:bg-white text-slate-800" id="idPlantilla" name="idPlantilla" placeholder="846" required type="text" value="846" />
+                 <button type="button" id="btn-load-template" class="px-3 py-2 text-xs font-semibold rounded-lg border border-blue-300 text-blue-700 bg-blue-50 hover:bg-blue-100 transition-colors flex items-center gap-1 whitespace-nowrap">
+    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+    </svg>
+    Cargar variables
+  </button>
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5" for="idCiclo">
@@ -295,6 +301,86 @@ import Layout from "../layout/Layout.astro";
 
 <!-- BEGIN: JavaScript Logic -->
 <script data-purpose="variable-builder-interactive-logic">
+  
+/**
+ * Cachea las variables originales por TemplateId
+ * para no re-consultar la API cada vez que el usuario cambia el input.
+ */
+const templateVariablesCache = new Map(); // Map<number, string[]>
+
+/**
+ * Consulta /api/template-config para obtener las variables de un template.
+ * Devuelve { variables: string[] } o { error: string }.
+ */
+async function fetchTemplateVariables(templateId) {
+  // Cache hit
+  if (templateVariablesCache.has(templateId)) {
+    return { variables: templateVariablesCache.get(templateId) };
+  }
+
+  try {
+    const res = await fetch(`/api/template-config?templateId=${encodeURIComponent(templateId)}&env=MDEPYD01NEW`);
+    const data = await res.json();
+
+    if (!res.ok) {
+      return { error: data.error || `HTTP ${res.status}` };
+    }
+
+    templateVariablesCache.set(templateId, data.variables);
+    return { variables: data.variables };
+  } catch (err) {
+    return { error: 'Error de comunicación con el servidor' };
+  }
+}
+
+/**
+ * Aplica las variables del template al editor:
+ * - Preserva los valores existentes (si la variable ya existía, mantiene su value).
+ * - Agrega las nuevas variables con value vacío.
+ * - Elimina las que ya no están en el template.
+ */
+function applyTemplateVariables(templateVars) {
+  const prevByField = new Map(
+    currentVariables.map(v => [v.field.replace(/%/g, ''), v.value])
+  );
+
+  currentVariables = templateVars.map(name => ({
+    field: `%${name}%`,
+    value: prevByField.get(name) ?? ''
+  }));
+
+  renderRows();
+  showToast(`${templateVars.length} variable(s) cargada(s) desde el template`);
+}
+
+/**
+ * Handler del input "Id Plantilla":
+ * - Debounce de 500ms
+ * - Consulta la API
+ * - Aplica las variables
+ */
+let templateDebounceTimer = null;
+document.getElementById('idPlantilla').addEventListener('input', (e) => {
+  const value = e.target.value.trim();
+
+  clearTimeout(templateDebounceTimer);
+
+  if (!value || !/^\d+$/.test(value)) {
+    // Si no es numérico, no consultar
+    return;
+  }
+
+  templateDebounceTimer = setTimeout(async () => {
+    const result = await fetchTemplateVariables(Number(value));
+
+    if (result.error) {
+      showResult('error', `Error al cargar template ${value}: ${result.error}`);
+      return;
+    }
+
+    applyTemplateVariables(result.variables);
+  }, 500);
+});
 
   // Initial sample data
   const initialVariables = [
@@ -964,6 +1050,26 @@ import Layout from "../layout/Layout.astro";
     renderAttachmentRows();
   }
   updateDraftStatusIndicator();
+
+
+  document.getElementById('btn-load-template').addEventListener('click', async () => {
+  const value = document.getElementById('idPlantilla').value.trim();
+  if (!value || !/^\d+$/.test(value)) {
+    showResult('error', 'Ingrese un TemplateId numérico válido.');
+    return;
+  }
+
+  showResult('success', `Cargando variables del template ${value}...`);
+  const result = await fetchTemplateVariables(Number(value));
+
+  if (result.error) {
+    showResult('error', `Error al cargar template ${value}: ${result.error}`);
+    return;
+  }
+
+  applyTemplateVariables(result.variables);
+  showResult('success', `Template ${value} cargado: ${result.variables.length} variable(s).`);
+});
 
 </script>
 

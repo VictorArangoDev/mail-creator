@@ -36,8 +36,9 @@ export function EnvironmentConfig() {
 
   const handleReset = () => {
     reset();
-    setSourceId('MDEPYD01NEW');
-    setTargetId('PROJECT5X');
+    const defaults = useEnvironmentStore.getState().selection;
+    setSourceId(defaults.sourceId);
+    setTargetId(defaults.targetId);
   };
 
   if (!hydrated) {
