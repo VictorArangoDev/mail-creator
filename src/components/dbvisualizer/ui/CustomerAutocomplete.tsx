@@ -1,11 +1,13 @@
 import { useState, useEffect, useRef } from 'react';
-import type { CustomerOption } from '../../../compared/domain/ports/ICatalogRepository'; 
+import type { CustomerOption } from '../../../compared/domain/ports/ICatalogRepository';
+import { useEnvironmentStore } from '../../../compared/presentation/hooks/useEnvironmentStore';
 
 interface Props {
   onSelect: (customer: CustomerOption | null) => void;
 }
 
 export function CustomerAutocomplete({ onSelect }: Props) {
+  const sourceId = useEnvironmentStore(s => s.selection.sourceId);
   const [query, setQuery] = useState('');
   const [options, setOptions] = useState<CustomerOption[]>([]);
   const [isOpen, setIsOpen] = useState(false);
@@ -21,7 +23,9 @@ export function CustomerAutocomplete({ onSelect }: Props) {
     debounceRef.current = window.setTimeout(async () => {
       setLoading(true);
       try {
-        const res = await fetch(`/api/catalogs/customers?q=${encodeURIComponent(query)}`);
+        const res = await fetch(
+          `/api/catalogs/customers?q=${encodeURIComponent(query)}&sourceId=${encodeURIComponent(sourceId)}`
+        );
         const data: CustomerOption[] = await res.json();
         setOptions(data);
         setIsOpen(true);
@@ -31,7 +35,7 @@ export function CustomerAutocomplete({ onSelect }: Props) {
     }, 300);
 
     return () => { if (debounceRef.current) window.clearTimeout(debounceRef.current); };
-  }, [query, selected]);
+  }, [query, selected, sourceId]);
 
   const handleSelect = (opt: CustomerOption) => {
     setSelected(opt);
