@@ -124,6 +124,10 @@ export class GenerateSqlUseCase {
     parts.push(`USE ${instance.targetDb};`);
     parts.push(`SET XACT_ABORT ON;`);
 
+    
+ 
+
+
     if (includeTransaction) {
       parts.push(`BEGIN TRY\n    BEGIN TRANSACTION;`);
     }
@@ -154,10 +158,10 @@ export class GenerateSqlUseCase {
         `    IF @@TRANCOUNT > 0\n` +
         `        ROLLBACK TRANSACTION;\n` +
         `\n` +
-        `    DECLARE @ErrMsg NVARCHAR(4000) = ERROR_MESSAGE();\n` +
-        `    DECLARE @ErrSev INT = ERROR_SEVERITY();\n` +
-        `    DECLARE @ErrState INT = ERROR_STATE();\n` +
-        `    RAISERROR(@ErrMsg, @ErrSev, @ErrState);\n` +
+        // `    DECLARE @ErrMsg NVARCHAR(4000) = ERROR_MESSAGE();\n` +
+        // `    DECLARE @ErrSev INT = ERROR_SEVERITY();\n` +
+        // `    DECLARE @ErrState INT = ERROR_STATE();\n` +
+        // `    RAISERROR(@ErrMsg, @ErrSev, @ErrState);\n` +
         `    RETURN;\n` +
         `END CATCH;`
       );
@@ -215,33 +219,20 @@ export class GenerateSqlUseCase {
     const lines: string[] = [];
 
     lines.push('    /*=========================================================');
-    lines.push('     * Variables del contexto a migrar');
+    lines.push('    * Variables del contexto a migrar');
     lines.push('    =========================================================*/');
-
+    
     if (ctx.customerNit) {
       lines.push(`    DECLARE @CustomerNit BIGINT = ${ctx.customerNit};`);
     }
+
     for (const [name, value] of ctx.filters.entries()) {
       const type = typeof value === 'number' ? 'INT' : 'NVARCHAR(100)';
       lines.push(`    DECLARE @${name} ${type} = ${this.sqlLiteral(value)};`);
     }
+    lines.push('');
+    lines.push('');
 
-    if (ctx.customerNit) {
-      lines.push('');
-      lines.push('    /*=========================================================');
-      lines.push('     * Valida la existencia del Customer');
-      lines.push('    =========================================================*/');
-      lines.push('    IF NOT EXISTS');
-      lines.push('    (');
-      lines.push('        SELECT 1');
-      lines.push('        FROM dbo.Customers');
-      lines.push('        WHERE Nit = @CustomerNit');
-      lines.push('    )');
-      lines.push('    BEGIN');
-      lines.push("        RAISERROR('El cliente no existe.', 16, 1);");
-      lines.push('        RETURN;'); 
-      lines.push('    END');
-    }
 
     return lines.join('\n');
   }
@@ -307,7 +298,7 @@ export class GenerateSqlUseCase {
 
     const columns = def.insertColumns ?? [def.filterColumn, def.keyColumn, ...def.valueColumns];
     const keys = this.matchKeys(def);
-    const src = `ADMINCOM.dbo.${def.tableName}`;
+    const src = `dbo.${def.tableName}`;
 
     const rowFilters = inserts
       .map(change => {
@@ -346,13 +337,14 @@ export class GenerateSqlUseCase {
       lines.push(`    IF EXISTS`);
       lines.push(`    (`);
       lines.push(`        SELECT 1`);
-      lines.push(`        FROM ${src} S`);
-      lines.push(`        INNER JOIN ${instance.sourcePrefix}.${def.tableName} D ON D.${this.q(identityCol!)} = S.${this.q(identityCol!)}`);
+      lines.push(`        FROM ${instance.sourcePrefix}.${def.tableName} AS S`);
+      lines.push(`        INNER JOIN ${src} AS D ON D.${this.q(identityCol!)} = S.${this.q(identityCol!)}`);
       lines.push(`        WHERE (${whereRows})`);
       lines.push(`          AND NOT (${naturalMatch})`);
       lines.push(`    )`);
       lines.push(`    BEGIN`);
       lines.push(`        RAISERROR('Colisión de Id identity en ${def.tableName}: el Id ya existe en destino con otra llave natural.', 16, 1);`);
+      lines.push(`        ROLLBACK TRANSACTION;`);
       lines.push(`        RETURN;`);
       lines.push(`    END`);
       lines.push('');
@@ -363,18 +355,18 @@ export class GenerateSqlUseCase {
       lines.push(`        SET IDENTITY_INSERT dbo.${def.tableName} ON;`);
       lines.push('');
     }
-    lines.push(`        INSERT INTO ADMINCOM.dbo.${def.tableName}`);
+    lines.push(`        INSERT INTO dbo.${def.tableName}`);
     lines.push(`        (`);
     lines.push(`            ${colList}`);
     lines.push(`        )`);
     lines.push(`        SELECT`);
     lines.push(`            ${selList}`);
-    lines.push(`        FROM ${instance.sourcePrefix}.${def.tableName} S`);
+    lines.push(`        FROM ${instance.sourcePrefix}.${def.tableName} AS S`);
     lines.push(`        WHERE (${whereRows})`);
     lines.push(`          AND NOT EXISTS`);
     lines.push(`          (`);
     lines.push(`              SELECT 1`);
-    lines.push(`              FROM dbo.${def.tableName} D`);
+    lines.push(`              FROM dbo.${def.tableName} AS D`);
     lines.push(`              WHERE ${naturalMatch}`);
     lines.push(`          );`);
     if (useIdentityInsert) {
@@ -387,10 +379,8 @@ export class GenerateSqlUseCase {
       lines.push(`        SET IDENTITY_INSERT dbo.${def.tableName} OFF;`);
     }
 
-    lines.push(`        DECLARE @ErrMsg_${def.tableName} NVARCHAR(4000) = ERROR_MESSAGE();`);
-    lines.push(`        DECLARE @ErrSev_${def.tableName} INT = ERROR_SEVERITY();`);
-    lines.push(`        DECLARE @ErrState_${def.tableName} INT = ERROR_STATE();`);
-    lines.push(`        RAISERROR(@ErrMsg_${def.tableName}, @ErrSev_${def.tableName}, @ErrState_${def.tableName});`);
+
+    lines.push(`        RAISERROR('Error al ejecutar sobre la tabla ${def.tableName}', 16, 1);`);
     lines.push(`        RETURN;`);
     lines.push(`    END CATCH;`);
 
