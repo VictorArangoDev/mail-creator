@@ -35,6 +35,7 @@ export const TABLE_DEFINITIONS: Record<string, TableDefinition> = {
     hasIdentity: false,
     targetInstance: 'PROJECT5X',
     insertColumns: ['Nit', 'Name', 'Description'],
+    // compositeKeys:['Nit', 'Name']
   },
 
   // ========== PRODUCT (y sus hijos directos) ==========
