@@ -1,0 +1,27 @@
+---
+interface Props {
+    href: string;
+    label: string;
+    active:boolean;
+
+}
+
+const { label, href, active } = Astro.props;
+---
+
+{
+      
+          <a
+            href={href}
+            aria-current={active ? "page" : undefined}
+            class:list={[
+              "tab flex items-center shrink-0 px-2.5 sm:px-3.5 min-h-11 text-sm border-b-2 -mb-px whitespace-nowrap transition-colors",
+              active
+                ? "font-semibold text-[#0F1A1F] border-[#0F1A1F]"
+                : "font-medium text-[#51626B] border-transparent hover:text-[#0F1A1F] hover:border-slate-300",
+            ]}
+          >
+            {label}
+          </a>
+
+    }

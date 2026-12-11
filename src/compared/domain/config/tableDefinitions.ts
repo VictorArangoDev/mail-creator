@@ -123,24 +123,8 @@ export const TABLE_DEFINITIONS: Record<string, TableDefinition> = {
     ],
   },
 
-  FileSchemas: {
-    tableName: 'FileSchemas',
-    displayName: 'FileSchemas',
-    keyColumn: 'FileName',
-    valueColumns: ['FileSchema', 'DatabaseSchema'],
-    filterColumn: 'ProductId',
-    updateStrategy: 'COMPOSITE_KEY',
-    compositeKeys: ['ProductId', 'FileName'],
-    selectorType: 'CONTEXT',
-    contextLevel: 'PRODUCT',
-    hasIdentity: false,
-    targetInstance: 'PROJECT5X',
-    insertColumns: [
-      'ProductId', 'FileName', 'FileSchema', 'FileVersion', 'State',
-      'FilesByProductId', 'DatabaseSchema',
-    ],
-  },
 
+  
   FilesByProduct: {
   tableName: 'FilesByProduct',
   displayName: 'FilesByProduct',
@@ -164,10 +148,29 @@ export const TABLE_DEFINITIONS: Record<string, TableDefinition> = {
   targetInstance: 'PROJECT5X',
   insertColumns: [
     'FilesByProductId', 'ProductId', 'Patron', 'Extension', 'TypesOfMappingId',
-    'Required', 'Separador', 'Header',
-     'PosicionType',
+    'Required', 'DDL', 'Header',
+     'ClaseEntityC#',
   ],
 },
+
+
+  FileSchemas: {
+    tableName: 'FileSchemas',
+    displayName: 'FileSchemas',
+    keyColumn: 'FileName',
+    valueColumns: ['FileSchema', 'DatabaseSchema'],
+    filterColumn: 'ProductId',
+    updateStrategy: 'COMPOSITE_KEY',
+    compositeKeys: ['ProductId', 'FileName'],
+    selectorType: 'CONTEXT',
+    contextLevel: 'PRODUCT',
+    hasIdentity: false,
+    targetInstance: 'PROJECT5X',
+    insertColumns: [
+      'ProductId', 'FileName', 'FileSchema', 'FileVersion', 'State',
+      'FilesByProductId', 'DatabaseSchema',
+    ],
+  },
 
   JsonDianEquivalences: {
     tableName: 'JsonDianEquivalences',

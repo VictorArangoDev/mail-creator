@@ -1,0 +1,29 @@
+---
+import Layout from "../layout/Layout.astro";
+import { LoginForm } from '../auth/presentation/components/LoginForm';
+import { clearSessionCookie, getSessionCookie, hasSessionCookie } from '../auth';
+
+Astro.response.headers.set('Cache-Control', 'no-store');
+
+const session = getSessionCookie(Astro.cookies);
+if (session && session.expiresAt > Date.now()) {
+  const rawRedirect = Astro.url.searchParams.get('redirect') ?? '/';
+  const safeRedirect =
+    rawRedirect.startsWith('/') && !rawRedirect.startsWith('//') && !rawRedirect.startsWith('/login')
+      ? rawRedirect
+      : '/';
+  return Astro.redirect(safeRedirect);
+}
+
+if (hasSessionCookie(Astro.cookies)) {
+  clearSessionCookie(Astro.cookies);
+}
+---
+
+<Layout title="Login — Cadena Tools">
+  <div class="min-h-screen flex items-center justify-center bg-slate-50 px-4">
+    <LoginForm client:load />
+  </div>
+</Layout>
+
+

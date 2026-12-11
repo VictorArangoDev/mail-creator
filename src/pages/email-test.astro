@@ -1,12 +1,9 @@
 ---
-import Layout from "../layout/Layout.astro";
+import AppLayout from "../components/dbvisualizer/ui/appLayout.astro";
+// import Layout from "../layout/Layout.astro";
 ---
 
-<Layout title="Prueba Envío Correo">
-
-<!-- BEGIN: MainContent -->
-<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8" data-purpose="main-content-layout">
-  <!-- Title and Subtitle Block -->
+<AppLayout title="Prueba Envío Correo" width="max-w-7xl">
   <div class="mb-8">
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
       <div>
@@ -79,12 +76,7 @@ import Layout from "../layout/Layout.astro";
                   Id Plantilla <span class="text-rose-500">*</span>
                 </label>
                 <input class="block w-full px-3 py-2 sm:text-sm font-mono border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-brand-500 bg-slate-50/50 focus:bg-white text-slate-800" id="idPlantilla" name="idPlantilla" placeholder="846" required type="text" value="846" />
-                 <button type="button" id="btn-load-template" class="px-3 py-2 text-xs font-semibold rounded-lg border border-blue-300 text-blue-700 bg-blue-50 hover:bg-blue-100 transition-colors flex items-center gap-1 whitespace-nowrap">
-    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
-    </svg>
-    Cargar variables
-  </button>
+                 
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5" for="idCiclo">
@@ -109,7 +101,7 @@ import Layout from "../layout/Layout.astro";
                   <label class="relative inline-flex items-center cursor-pointer">
                     <input type="checkbox" id="enable-attachment" class="sr-only peer">
                     <div
-                      class="w-9 h-5 bg-slate-200 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600">
+                      class="w-9 h-5 bg-slate-200 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600">
                     </div>
                   </label>
                   <div>
@@ -188,15 +180,25 @@ import Layout from "../layout/Layout.astro";
             </div>
             <div class="space-y-3" data-purpose="variable-rows-list" id="variables-container"></div>
             <div class="pt-2 flex items-center justify-between">
-              <button class="inline-flex items-center px-3.5 py-2 border border-brand-300 text-xs sm:text-sm font-semibold rounded-lg text-brand-700 bg-brand-50/80 hover:bg-brand-100 hover:border-brand-400 active:bg-brand-200 transition-all focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 shadow-2xs" id="btn-add-variable" type="button">
+              <div class="flex">
+                <button class="inline-flex items-center px-3.5 py-2 border border-brand-300 text-xs sm:text-sm font-semibold rounded-lg text-brand-700 bg-brand-50/80 hover:bg-brand-100 hover:border-brand-400 active:bg-brand-200 transition-all focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 shadow-2xs" id="btn-add-variable" type="button">
                 <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
                 </svg>
                 + Agregar variable
               </button>
+              <button type="button" id="btn-load-template" class="px-3 py-2 text-xs font-semibold rounded-lg border border-blue-300 text-blue-700 bg-blue-50 hover:bg-blue-100 transition-colors flex items-center gap-1 whitespace-nowrap mx-2">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                </svg>
+                Cargar variables
+              </button>
+              </div>
+              
               <button class="text-xs text-slate-400 hover:text-rose-600 transition-colors" id="btn-clear-all" type="button">
                 Vaciar todas
               </button>
+              
             </div>
           </div>
 
@@ -259,11 +261,15 @@ import Layout from "../layout/Layout.astro";
         <dl class="divide-y divide-slate-100 text-xs">
           <div class="py-2 flex justify-between">
             <dt class="text-slate-500">Destinatario(s):</dt>
-            <dd class="font-medium text-slate-800 text-right truncate max-w-[220px]" id="summary-recipient" title="">victorarangoq@cadena.com.co</dd>
+            <dd class="font-medium text-slate-800 text-right truncate max-w-55" id="summary-recipient" title="">victorarangoq@cadena.com.co</dd>
           </div>
           <div class="py-2 flex justify-between">
             <dt class="text-slate-500">Plantilla asignada:</dt>
             <dd class="font-mono font-medium text-slate-800" id="summary-template">ID #846</dd>
+          </div>
+          <div class="py-2 flex justify-between">
+            <dt class="text-slate-500">Nombre plantilla:</dt>
+            <dd class="font-mono font-medium text-slate-800" id="nameTemplate">Pruebas</dd>
           </div>
           <div class="py-2 flex justify-between">
             <dt class="text-slate-500">Ciclo / Transmisión:</dt>
@@ -290,8 +296,6 @@ import Layout from "../layout/Layout.astro";
       </div>
     </aside>
   </div>
-</main>
-<!-- END: MainContent -->
 
 <!-- Feedback Toast (hidden by default) -->
 <div class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 flex items-center bg-slate-900 text-white text-xs px-4 py-3 rounded-lg shadow-xl border border-slate-800 space-x-2" id="toast">
@@ -301,50 +305,172 @@ import Layout from "../layout/Layout.astro";
 
 <!-- BEGIN: JavaScript Logic -->
 <script data-purpose="variable-builder-interactive-logic">
-  
-/**
- * Cachea las variables originales por TemplateId
- * para no re-consultar la API cada vez que el usuario cambia el input.
- */
-const templateVariablesCache = new Map(); // Map<number, string[]>
 
-/**
- * Consulta /api/template-config para obtener las variables de un template.
- * Devuelve { variables: string[] } o { error: string }.
- */
+const emailTestForm = document.getElementById('email-test-form');
+
+emailTestForm.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+
+  const el = e.target;
+  const tag = el.tagName;
+
+  // Permitir Enter en textarea (saltos de línea) y en botones de submit
+  if (tag === 'TEXTAREA') return;
+  if (tag === 'BUTTON' && (el.type === 'submit' || el.id === 'btn-submit-send')) return;
+
+  // Cualquier otro caso: cancelar el Enter
+  e.preventDefault();
+
+});
+/* =====================================================================
+ * CONSTANTES Y ESTADO GLOBAL
+ * ===================================================================== */
+
+const DRAFT_STORAGE_KEY = 'pruebaEnvioCorreo:draft';
+const TEMPLATE_ENV = 'MDEPYD01NEW';
+const SEND_DELAY_MS = 250;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Caché de variables por templateId
+const templateVariablesCache = new Map(); // Map<number, { variables: string[], name: string }>
+
+// Estado mutable
+let currentVariables = [
+  { field: "%ncredito%", value: "123456" },
+  { field: "%nombre_cliente%", value: "Carlos Mendoza" },
+  { field: "%monto_total%", value: "$450,000 COP" }
+];
+let currentTemplateName = 'Pruebas';
+let currentAttachments = [];
+let templateDebounceTimer = null;
+
+/* =====================================================================
+ * REFERENCIAS DOM (cache)
+ * ===================================================================== */
+
+const $ = (id) => document.getElementById(id);
+
+const form                 = $('email-test-form');
+const container            = $('variables-container');
+const jsonDisplay          = $('json-preview-display');
+const bytesCounter         = $('bytes-counter');
+const rowCountBadge        = $('row-count-badge');
+const summaryVarCount      = $('summary-var-count');
+const summaryAttachmentCnt = $('summary-attachment-count');
+const summaryRecipient     = $('summary-recipient');
+const summaryTemplate      = $('summary-template');
+const nameTemplateEl       = $('nameTemplate');
+const summaryCycle         = $('summary-cycle');
+const resultBanner         = $('result-banner');
+const submitBtn            = $('btn-submit-send');
+const saveBtn              = $('btn-submit-save');
+const draftStatusText      = $('draft-status-text');
+
+const attachmentToggle     = $('enable-attachment');
+const attachmentContainer  = $('attachment-fields-container');
+const attachmentsList      = $('attachments-container');
+const attachmentCountBadge = $('attachment-count-badge');
+
+/* =====================================================================
+ * UTILIDADES
+ * ===================================================================== */
+
+function escapeAttr(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function showToast(msg) {
+  const toast = $('toast');
+  const toastMsg = $('toast-message');
+  if (!toast || !toastMsg) return;
+  toastMsg.textContent = msg;
+  toast.classList.remove('translate-y-20', 'opacity-0');
+  toast.classList.add('translate-y-0', 'opacity-100');
+  setTimeout(() => {
+    toast.classList.add('translate-y-20', 'opacity-0');
+    toast.classList.remove('translate-y-0', 'opacity-100');
+  }, 2500);
+}
+
+function showResult(type, message) {
+  resultBanner.classList.remove(
+    'hidden',
+    'bg-emerald-50', 'border-emerald-200', 'text-emerald-800',
+    'bg-rose-50', 'border-rose-200', 'text-rose-800'
+  );
+  if (type === 'success') {
+    resultBanner.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+  } else {
+    resultBanner.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+  }
+  resultBanner.textContent = message;
+}
+
+/* =====================================================================
+ * TEMPLATE NAME
+ * ===================================================================== */
+
+function setTemplateName(name) {
+  const normalized = name && String(name).trim() ? String(name).trim() : '—';
+  currentTemplateName = normalized;
+  if (nameTemplateEl) nameTemplateEl.textContent = normalized;
+}
+
+/* =====================================================================
+ * API: fetch de variables de template (con caché correcta)
+ * ===================================================================== */
+
 async function fetchTemplateVariables(templateId) {
-  // Cache hit
-  if (templateVariablesCache.has(templateId)) {
-    return { variables: templateVariablesCache.get(templateId) };
+  const numericId = Number(templateId);
+
+  // 1) Cache hit
+  if (templateVariablesCache.has(numericId)) {
+    const cached = templateVariablesCache.get(numericId);
+    setTemplateName(cached.name);
+    return { variables: cached.variables, name: cached.name };
   }
 
+  // 2) Fetch
   try {
-    const res = await fetch(`/api/template-config?templateId=${encodeURIComponent(templateId)}&env=MDEPYD01NEW`);
-    const data = await res.json();
+    const res = await fetch(
+      `/api/template-config?templateId=${encodeURIComponent(numericId)}&env=${TEMPLATE_ENV}`
+    );
+    const data = await res.json().catch(() => ({}));
 
     if (!res.ok) {
       return { error: data.error || `HTTP ${res.status}` };
     }
 
-    templateVariablesCache.set(templateId, data.variables);
-    return { variables: data.variables };
+    const templateName = data.name ?? '';
+    const variables = Array.isArray(data.variables) ? data.variables : [];
+
+    templateVariablesCache.set(numericId, { variables, name: templateName });
+    setTemplateName(templateName);
+
+    return { variables, name: templateName };
   } catch (err) {
     return { error: 'Error de comunicación con el servidor' };
   }
 }
 
-/**
- * Aplica las variables del template al editor:
- * - Preserva los valores existentes (si la variable ya existía, mantiene su value).
- * - Agrega las nuevas variables con value vacío.
- * - Elimina las que ya no están en el template.
- */
+/* =====================================================================
+ * Variables: aplicar desde template (preservando valores existentes)
+ * ===================================================================== */
+
 function applyTemplateVariables(templateVars) {
   const prevByField = new Map(
-    currentVariables.map(v => [v.field.replace(/%/g, ''), v.value])
+    currentVariables.map((v) => [v.field.replace(/%/g, ''), v.value])
   );
 
-  currentVariables = templateVars.map(name => ({
+  currentVariables = templateVars.map((name) => ({
     field: `%${name}%`,
     value: prevByField.get(name) ?? ''
   }));
@@ -353,707 +479,418 @@ function applyTemplateVariables(templateVars) {
   showToast(`${templateVars.length} variable(s) cargada(s) desde el template`);
 }
 
-/**
- * Handler del input "Id Plantilla":
- * - Debounce de 500ms
- * - Consulta la API
- * - Aplica las variables
- */
-let templateDebounceTimer = null;
-document.getElementById('idPlantilla').addEventListener('input', (e) => {
-  const value = e.target.value.trim();
+/* =====================================================================
+ * Render: variables
+ * ===================================================================== */
 
-  clearTimeout(templateDebounceTimer);
+function renderRows() {
+  container.innerHTML = '';
 
-  if (!value || !/^\d+$/.test(value)) {
-    // Si no es numérico, no consultar
+  if (currentVariables.length === 0) {
+    container.innerHTML = `
+      <div class="py-8 text-center border-2 border-dashed border-slate-200 rounded-lg">
+        <svg class="w-8 h-8 text-slate-300 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+        </svg>
+        <p class="text-xs text-slate-500 font-medium">No hay variables definidas.</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">Haga clic en "+ Agregar variable" para comenzar.</p>
+      </div>`;
+    updateSync();
     return;
   }
 
+  currentVariables.forEach((item, index) => {
+    const rowEl = document.createElement('div');
+    rowEl.className = "grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 items-center bg-slate-50/70 p-2.5 sm:p-2 rounded-lg border border-slate-200 transition-all hover:border-slate-300";
+    rowEl.innerHTML = `
+      <div class="sm:col-span-5 relative rounded-md">
+        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 font-mono text-xs">%</div>
+        <input type="text" data-idx="${index}" data-type="field" value="${escapeAttr(item.field)}" placeholder="%nombre_variable%" class="w-full pl-6 pr-2.5 py-1.5 text-xs font-mono border border-slate-300 rounded-md focus:ring-1 focus:ring-brand-500 focus:border-brand-500 bg-white">
+      </div>
+      <div class="sm:col-span-6">
+        <input type="text" data-idx="${index}" data-type="value" value="${escapeAttr(item.value)}" placeholder="Valor o texto" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-md focus:ring-1 focus:ring-brand-500 focus:border-brand-500 bg-white">
+      </div>
+      <div class="sm:col-span-1 flex justify-end sm:justify-center">
+        <button type="button" data-action="delete" data-idx="${index}" title="Eliminar variable" class="p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">
+          <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+          </svg>
+        </button>
+      </div>`;
+    container.appendChild(rowEl);
+  });
+
+  updateSync();
+}
+
+/* =====================================================================
+ * Adjuntos: helpers + render
+ * ===================================================================== */
+
+function getAttachmentsForPayload() {
+  if (!attachmentToggle.checked) return [];
+  const seen = new Set();
+  const result = [];
+  currentAttachments.forEach((p) => {
+    const path = (p || '').trim();
+    if (!path || seen.has(path)) return;
+    seen.add(path);
+    result.push(path);
+  });
+  return result;
+}
+
+function setAttachmentUI(enabled) {
+  attachmentToggle.checked = enabled;
+  if (enabled) {
+    attachmentContainer.classList.remove('hidden');
+    attachmentContainer.classList.add('block');
+    if (currentAttachments.length === 0) currentAttachments.push('');
+    renderAttachmentRows();
+  } else {
+    attachmentContainer.classList.remove('block');
+    attachmentContainer.classList.add('hidden');
+    updateSync();
+  }
+}
+
+function renderAttachmentRows() {
+  attachmentsList.innerHTML = '';
+
+  if (currentAttachments.length === 0) {
+    attachmentsList.innerHTML = `
+      <div class="py-5 text-center border-2 border-dashed border-slate-200 rounded-lg bg-white/60">
+        <p class="text-xs text-slate-500 font-medium">No hay adjuntos definidos.</p>
+        <p class="text-[11px] text-slate-400 mt-0.5">Haga clic en "Agregar adjunto" para incluir uno.</p>
+      </div>`;
+    updateSync();
+    return;
+  }
+
+  currentAttachments.forEach((path, index) => {
+    const rowEl = document.createElement('div');
+    rowEl.className = "flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200 transition-all hover:border-slate-300";
+    rowEl.innerHTML = `
+      <span class="shrink-0 w-5 text-center text-[11px] font-mono text-slate-400">${index + 1}</span>
+      <div class="relative flex-1 min-w-0">
+        <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path>
+          </svg>
+        </div>
+        <input type="text" data-att-idx="${index}" value="${escapeAttr(path)}" placeholder="/storage/Outputs/.../archivo.pdf" class="w-full pl-8 pr-2.5 py-1.5 text-xs font-mono border border-slate-300 rounded-md focus:ring-1 focus:ring-brand-500 focus:border-brand-500 bg-white text-slate-800">
+      </div>
+      <button type="button" data-action="delete-attachment" data-att-idx="${index}" title="Eliminar adjunto" class="shrink-0 p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">
+        <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+        </svg>
+      </button>`;
+    attachmentsList.appendChild(rowEl);
+  });
+
+  updateSync();
+}
+
+/* =====================================================================
+ * Sync: preview JSON + contadores + resumen
+ * ===================================================================== */
+
+function updateSync() {
+  const attachments = getAttachmentsForPayload();
+
+  const previewObject = {
+    messageFields: currentVariables,
+    attachments
+  };
+  const jsonString = JSON.stringify(previewObject, null, 2);
+  jsonDisplay.textContent = jsonString;
+
+  const bytes = new Blob([jsonString]).size;
+  bytesCounter.textContent = `~${bytes} bytes`;
+
+  const varCount = currentVariables.length;
+  rowCountBadge.textContent = `${varCount} ${varCount === 1 ? 'variable configurada' : 'variables configuradas'}`;
+  summaryVarCount.textContent = `${varCount} ${varCount === 1 ? 'variable' : 'variables'}`;
+
+  const attCount = attachments.length;
+  const attLabel = `${attCount} ${attCount === 1 ? 'adjunto' : 'adjuntos'}`;
+  if (attachmentCountBadge) attachmentCountBadge.textContent = attLabel;
+  if (summaryAttachmentCnt) summaryAttachmentCnt.textContent = attLabel;
+
+  const tpl   = $('idPlantilla').value;
+  const cycle = $('idCiclo').value;
+  const trans = $('idTransmision').value;
+
+  if (summaryTemplate) summaryTemplate.textContent = `ID #${tpl || '—'}`;
+  if (summaryCycle)    summaryCycle.textContent    = `${cycle || '—'} / ${trans || '—'}`;
+  if (nameTemplateEl)  nameTemplateEl.textContent  = currentTemplateName;
+
+  updateRecipientsHint();
+}
+
+/* =====================================================================
+ * Destinatarios
+ * ===================================================================== */
+
+function parseRecipients(rawValue) {
+  const seen = new Set();
+  const valid = [];
+  const invalid = [];
+
+  (rawValue || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0)
+    .forEach((email) => {
+      const key = email.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      (EMAIL_REGEX.test(email) ? valid : invalid).push(email);
+    });
+
+  return { valid, invalid };
+}
+
+function updateRecipientsHint() {
+  const raw = $('destinatario').value;
+  const { valid, invalid } = parseRecipients(raw);
+
+  const countHint   = $('recipients-count-hint');
+  const invalidHint = $('recipients-invalid-hint');
+
+  if (countHint) {
+    countHint.textContent = valid.length === 1
+      ? '1 destinatario detectado'
+      : `${valid.length} destinatarios detectados`;
+  }
+
+  if (invalidHint) {
+    if (invalid.length > 0) {
+      invalidHint.textContent = `${invalid.length} correo(s) inválido(s): ${invalid.join(', ')}`;
+      invalidHint.classList.remove('hidden');
+    } else {
+      invalidHint.classList.add('hidden');
+      invalidHint.textContent = '';
+    }
+  }
+
+  if (summaryRecipient) {
+    if (valid.length === 0) {
+      summaryRecipient.textContent = '—';
+      summaryRecipient.title = '';
+    } else if (valid.length === 1) {
+      summaryRecipient.textContent = valid[0];
+      summaryRecipient.title = valid[0];
+    } else {
+      summaryRecipient.textContent = `${valid[0]} +${valid.length - 1} más`;
+      summaryRecipient.title = valid.join(', ');
+    }
+  }
+
+  return { valid, invalid };
+}
+
+function renderSendResults(results) {
+  const list = $('send-results-list');
+  if (!list) return;
+
+  if (!results.length) {
+    list.classList.add('hidden');
+    list.innerHTML = '';
+    return;
+  }
+
+  list.innerHTML = results.map((r) => `
+    <div class="flex items-center justify-between gap-3 px-3 py-2 text-xs ${r.ok ? 'bg-emerald-50/60' : 'bg-rose-50/60'}">
+      <div class="flex items-center gap-2 min-w-0">
+        <svg class="w-3.5 h-3.5 shrink-0 ${r.ok ? 'text-emerald-500' : 'text-rose-500'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          ${r.ok
+            ? '<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>'
+            : '<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>'}
+        </svg>
+        <span class="font-medium text-slate-700 truncate">${escapeAttr(r.email)}</span>
+      </div>
+      <span class="${r.ok ? 'text-emerald-700' : 'text-rose-700'} text-right shrink-0">${escapeAttr(r.message)}</span>
+    </div>
+  `).join('');
+
+  list.classList.remove('hidden');
+}
+
+/* =====================================================================
+ * Borradores (localStorage)
+ * ===================================================================== */
+
+function getCurrentFormState() {
+  return {
+    destinatario:  $('destinatario').value,
+    asunto:        $('asunto').value,
+    idPlantilla:   $('idPlantilla').value,
+    idCiclo:       $('idCiclo').value,
+    idTransmision: $('idTransmision').value,
+    nameTemplate:  currentTemplateName,   // ✅ fuente de verdad, no un .value de <dd>
+    variables:     currentVariables,
+    attachmentsEnabled: attachmentToggle.checked,
+    attachments:   currentAttachments,
+    savedAt:       new Date().toISOString()
+  };
+}
+
+function saveDraftToLocalStorage() {
+  try {
+    localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(getCurrentFormState()));
+    return true;
+  } catch (err) {
+    console.error('No se pudo guardar el borrador en localStorage:', err);
+    return false;
+  }
+}
+
+function loadDraftFromLocalStorage() {
+  try {
+    const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (err) {
+    console.error('No se pudo leer el borrador de localStorage:', err);
+    return null;
+  }
+}
+
+function clearDraftFromLocalStorage() {
+  try { localStorage.removeItem(DRAFT_STORAGE_KEY); }
+  catch (err) { console.error('No se pudo eliminar el borrador:', err); }
+}
+
+function applyDraftState(state) {
+  if (!state) return;
+
+  $('destinatario').value  = state.destinatario  ?? '';
+  $('asunto').value        = state.asunto        ?? '';
+  $('idPlantilla').value   = state.idPlantilla   ?? '';
+  $('idCiclo').value       = state.idCiclo       ?? '';
+  $('idTransmision').value = state.idTransmision ?? '';
+
+  // ✅ El nombre se restaura desde currentTemplateName (no desde un .value inexistente)
+  setTemplateName(state.nameTemplate ?? '—');
+
+  currentVariables   = Array.isArray(state.variables)   ? state.variables   : [];
+  currentAttachments = Array.isArray(state.attachments) ? state.attachments : [];
+
+  renderRows();
+  setAttachmentUI(Boolean(state.attachmentsEnabled));
+  renderAttachmentRows(); // ✅ asegura filas aunque el switch esté apagado
+}
+
+function updateDraftStatusIndicator() {
+  const state = loadDraftFromLocalStorage();
+  if (state?.savedAt && draftStatusText) {
+    draftStatusText.textContent =
+      `Borrador guardado localmente · ${new Date(state.savedAt).toLocaleString()}`;
+  } else if (draftStatusText) {
+    draftStatusText.textContent = 'Validación de formato JSON activa';
+  }
+}
+
+/* =====================================================================
+ * Eventos: variables
+ * ===================================================================== */
+
+container.addEventListener('input', (e) => {
+  const idx  = e.target.getAttribute('data-idx');
+  const type = e.target.getAttribute('data-type');
+  if (idx !== null && type) {
+    currentVariables[Number(idx)][type] = e.target.value;
+    updateSync();
+  }
+});
+
+container.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-action="delete"]');
+  if (!btn) return;
+  const idx = Number(btn.getAttribute('data-idx'));
+  currentVariables.splice(idx, 1);
+  renderRows();
+});
+
+$('btn-add-variable').addEventListener('click', () => {
+  currentVariables.push({ field: "%nueva_variable%", value: "" });
+  renderRows();
+  setTimeout(() => {
+    const inputs = container.querySelectorAll('input[data-type="field"]');
+    inputs[inputs.length - 1]?.focus();
+  }, 50);
+});
+
+$('btn-clear-all').addEventListener('click', () => {
+  if (!confirm('¿Está seguro de eliminar todas las variables?')) return;
+  currentVariables = [];
+  renderRows();
+});
+
+/* =====================================================================
+ * Eventos: adjuntos
+ * ===================================================================== */
+
+attachmentsList.addEventListener('input', (e) => {
+  const idx = e.target.getAttribute('data-att-idx');
+  if (idx !== null) {
+    currentAttachments[Number(idx)] = e.target.value;
+    updateSync();
+  }
+});
+
+attachmentsList.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-action="delete-attachment"]');
+  if (!btn) return;
+  const idx = Number(btn.getAttribute('data-att-idx'));
+  currentAttachments.splice(idx, 1);
+  renderAttachmentRows();
+});
+
+$('btn-add-attachment').addEventListener('click', () => {
+  currentAttachments.push('');
+  renderAttachmentRows();
+  setTimeout(() => {
+    const inputs = attachmentsList.querySelectorAll('input[data-att-idx]');
+    inputs[inputs.length - 1]?.focus();
+  }, 50);
+});
+
+$('btn-clear-attachments').addEventListener('click', () => {
+  if (currentAttachments.length === 0) return;
+  if (!confirm('¿Está seguro de eliminar todos los adjuntos?')) return;
+  currentAttachments = [];
+  renderAttachmentRows();
+});
+
+attachmentToggle.addEventListener('change', (e) => setAttachmentUI(e.target.checked));
+
+/* =====================================================================
+ * Eventos: debounce del idPlantilla (auto-fetch)
+ * ===================================================================== */
+
+$('idPlantilla').addEventListener('input', (e) => {
+  const value = e.target.value.trim();
+  clearTimeout(templateDebounceTimer);
+
+  if (!value || !/^\d+$/.test(value)) return;
+
   templateDebounceTimer = setTimeout(async () => {
     const result = await fetchTemplateVariables(Number(value));
-
     if (result.error) {
       showResult('error', `Error al cargar template ${value}: ${result.error}`);
       return;
     }
-
     applyTemplateVariables(result.variables);
   }, 500);
 });
 
-  // Initial sample data
-  const initialVariables = [
-    { field: "%ncredito%", value: "123456" },
-    { field: "%nombre_cliente%", value: "Carlos Mendoza" },
-    { field: "%monto_total%", value: "$450,000 COP" }
-  ];
-
-  // Clave usada para persistir el borrador en localStorage
-  const DRAFT_STORAGE_KEY = 'pruebaEnvioCorreo:draft';
-
-  let currentVariables = JSON.parse(JSON.stringify(initialVariables));
-
-  // Adjuntos: lista de rutas (strings). Vacía por defecto.
-  let currentAttachments = [];
-
-  const form = document.getElementById('email-test-form');
-  const container = document.getElementById('variables-container');
-  const jsonDisplay = document.getElementById('json-preview-display');
-  const bytesCounter = document.getElementById('bytes-counter');
-  const rowCountBadge = document.getElementById('row-count-badge');
-  const summaryVarCount = document.getElementById('summary-var-count');
-  const summaryAttachmentCount = document.getElementById('summary-attachment-count');
-  const summaryRecipient = document.getElementById('summary-recipient');
-  const summaryTemplate = document.getElementById('summary-template');
-  const summaryCycle = document.getElementById('summary-cycle');
-  const resultBanner = document.getElementById('result-banner');
-  const submitBtn = document.getElementById('btn-submit-send');
-  const saveBtn = document.getElementById('btn-submit-save');
-  const draftStatusText = document.getElementById('draft-status-text');
-
-  // Elementos de adjuntos
-  const attachmentToggle = document.getElementById('enable-attachment');
-  const attachmentContainer = document.getElementById('attachment-fields-container');
-  const attachmentsList = document.getElementById('attachments-container');
-  const attachmentCountBadge = document.getElementById('attachment-count-badge');
-
-  // Escapa texto para insertarlo de forma segura dentro de atributos HTML
-  function escapeAttr(str) {
-    return String(str ?? '')
-      .replace(/&/g, '&amp;')
-      .replace(/"/g, '&quot;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
-  }
-
-  // ---------------------------------------------------------------------
-  // Variables: render
-  // ---------------------------------------------------------------------
-  function renderRows() {
-    container.innerHTML = "";
-
-    if (currentVariables.length === 0) {
-      container.innerHTML = `
-        <div class="py-8 text-center border-2 border-dashed border-slate-200 rounded-lg">
-          <svg class="w-8 h-8 text-slate-300 mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
-          </svg>
-          <p class="text-xs text-slate-500 font-medium">No hay variables definidas.</p>
-          <p class="text-[11px] text-slate-400 mt-0.5">Haga clic en "+ Agregar variable" para comenzar.</p>
-        </div>
-      `;
-    } else {
-      currentVariables.forEach((item, index) => {
-        const rowEl = document.createElement('div');
-        rowEl.className = "grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-3 items-center bg-slate-50/70 p-2.5 sm:p-2 rounded-lg border border-slate-200 transition-all hover:border-slate-300";
-        rowEl.innerHTML = `
-          <div class="sm:col-span-5 relative rounded-md">
-            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400 font-mono text-xs">%</div>
-            <input type="text" data-idx="${index}" data-type="field" value="${escapeAttr(item.field)}" placeholder="%nombre_variable%" class="w-full pl-6 pr-2.5 py-1.5 text-xs font-mono border border-slate-300 rounded-md focus:ring-1 focus:ring-brand-500 focus:border-brand-500 bg-white">
-          </div>
-          <div class="sm:col-span-6">
-            <input type="text" data-idx="${index}" data-type="value" value="${escapeAttr(item.value)}" placeholder="Valor o texto" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-md focus:ring-1 focus:ring-brand-500 focus:border-brand-500 bg-white">
-          </div>
-          <div class="sm:col-span-1 flex justify-end sm:justify-center">
-            <button type="button" data-action="delete" data-idx="${index}" title="Eliminar variable" class="p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">
-              <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-              </svg>
-            </button>
-          </div>
-        `;
-        container.appendChild(rowEl);
-      });
-    }
-
-    updateSync();
-  }
-
-  // ---------------------------------------------------------------------
-  // Adjuntos: helpers + render
-  // ---------------------------------------------------------------------
-
-  // Devuelve la lista final de adjuntos a enviar:
-  // - [] si el switch está apagado
-  // - rutas sin espacios, sin vacías y sin duplicados exactos
-  function getAttachmentsForPayload() {
-    if (!attachmentToggle.checked) return [];
-    const seen = new Set();
-    const result = [];
-    currentAttachments.forEach(p => {
-      const path = (p || '').trim();
-      if (!path || seen.has(path)) return;
-      seen.add(path);
-      result.push(path);
-    });
-    return result;
-  }
-
-  // Muestra/oculta el bloque de adjuntos según el estado del switch
-  function setAttachmentUI(enabled) {
-    attachmentToggle.checked = enabled;
-    if (enabled) {
-      attachmentContainer.classList.remove('hidden');
-      attachmentContainer.classList.add('block');
-      // Si se activa y no hay filas, deja una fila vacía lista para escribir
-      if (currentAttachments.length === 0) currentAttachments.push('');
-      renderAttachmentRows();
-    } else {
-      attachmentContainer.classList.remove('block');
-      attachmentContainer.classList.add('hidden');
-      updateSync();
-    }
-  }
-
-  function renderAttachmentRows() {
-    attachmentsList.innerHTML = "";
-
-    if (currentAttachments.length === 0) {
-      attachmentsList.innerHTML = `
-        <div class="py-5 text-center border-2 border-dashed border-slate-200 rounded-lg bg-white/60">
-          <p class="text-xs text-slate-500 font-medium">No hay adjuntos definidos.</p>
-          <p class="text-[11px] text-slate-400 mt-0.5">Haga clic en "Agregar adjunto" para incluir uno.</p>
-        </div>
-      `;
-    } else {
-      currentAttachments.forEach((path, index) => {
-        const rowEl = document.createElement('div');
-        rowEl.className = "flex items-center gap-2 bg-white p-2 rounded-lg border border-slate-200 transition-all hover:border-slate-300";
-        rowEl.innerHTML = `
-          <span class="shrink-0 w-5 text-center text-[11px] font-mono text-slate-400">${index + 1}</span>
-          <div class="relative flex-1 min-w-0">
-            <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none text-slate-400">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path>
-              </svg>
-            </div>
-            <input type="text" data-att-idx="${index}" value="${escapeAttr(path)}" placeholder="/storage/Outputs/.../archivo.pdf" class="w-full pl-8 pr-2.5 py-1.5 text-xs font-mono border border-slate-300 rounded-md focus:ring-1 focus:ring-brand-500 focus:border-brand-500 bg-white text-slate-800">
-          </div>
-          <button type="button" data-action="delete-attachment" data-att-idx="${index}" title="Eliminar adjunto" class="shrink-0 p-1.5 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">
-            <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-            </svg>
-          </button>
-        `;
-        attachmentsList.appendChild(rowEl);
-      });
-    }
-
-    updateSync();
-  }
-
-  // ---------------------------------------------------------------------
-  // Refresh preview & counts
-  // ---------------------------------------------------------------------
-  function updateSync() {
-    const attachments = getAttachmentsForPayload();
-
-    // La vista previa muestra lo que realmente se enviará
-    const previewObject = {
-      messageFields: currentVariables,
-      attachments: attachments
-    };
-    const jsonString = JSON.stringify(previewObject, null, 2);
-    jsonDisplay.textContent = jsonString;
-
-    const bytes = new Blob([jsonString]).size;
-    bytesCounter.textContent = `~${bytes} bytes`;
-
-    const count = currentVariables.length;
-    rowCountBadge.textContent = `${count} ${count === 1 ? 'variable configurada' : 'variables configuradas'}`;
-    summaryVarCount.textContent = `${count} ${count === 1 ? 'variable' : 'variables'}`;
-
-    const attCount = attachments.length;
-    const attLabel = `${attCount} ${attCount === 1 ? 'adjunto' : 'adjuntos'}`;
-    if (attachmentCountBadge) attachmentCountBadge.textContent = attLabel;
-    if (summaryAttachmentCount) summaryAttachmentCount.textContent = attLabel;
-
-    const tpl = document.getElementById('idPlantilla').value;
-    const cycle = document.getElementById('idCiclo').value;
-    const trans = document.getElementById('idTransmision').value;
-
-    if (summaryTemplate) summaryTemplate.textContent = `ID #${tpl || '—'}`;
-    if (summaryCycle) summaryCycle.textContent = `${cycle || '—'} / ${trans || '—'}`;
-
-    updateRecipientsHint();
-  }
-
-  // ---------------------------------------------------------------------
-  // Manejo de múltiples destinatarios (separados por coma)
-  // ---------------------------------------------------------------------
-
-  const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  const SEND_DELAY_MS = 250; // pequeña pausa entre envíos para no saturar la API
-
-  // Convierte el contenido del input "Destinatario" en una lista de correos
-  // válidos e inválidos, separados por coma, sin duplicados (case-insensitive).
-  function parseRecipients(rawValue) {
-    const seen = new Set();
-    const valid = [];
-    const invalid = [];
-
-    (rawValue || '')
-      .split(',')
-      .map(s => s.trim())
-      .filter(s => s.length > 0)
-      .forEach(email => {
-        const key = email.toLowerCase();
-        if (seen.has(key)) return; // ignora duplicados exactos
-        seen.add(key);
-        if (EMAIL_REGEX.test(email)) {
-          valid.push(email);
-        } else {
-          invalid.push(email);
-        }
-      });
-
-    return { valid, invalid };
-  }
-
-  // Actualiza el contador de destinatarios, el aviso de correos inválidos
-  // y la fila de resumen a la derecha.
-  function updateRecipientsHint() {
-    const raw = document.getElementById('destinatario').value;
-    const { valid, invalid } = parseRecipients(raw);
-    const countHint = document.getElementById('recipients-count-hint');
-    const invalidHint = document.getElementById('recipients-invalid-hint');
-
-    if (countHint) {
-      countHint.textContent = valid.length === 1
-        ? '1 destinatario detectado'
-        : `${valid.length} destinatarios detectados`;
-    }
-
-    if (invalidHint) {
-      if (invalid.length > 0) {
-        invalidHint.textContent = `${invalid.length} correo(s) inválido(s): ${invalid.join(', ')}`;
-        invalidHint.classList.remove('hidden');
-      } else {
-        invalidHint.classList.add('hidden');
-        invalidHint.textContent = '';
-      }
-    }
-
-    if (summaryRecipient) {
-      if (valid.length === 0) {
-        summaryRecipient.textContent = '—';
-        summaryRecipient.title = '';
-      } else if (valid.length === 1) {
-        summaryRecipient.textContent = valid[0];
-        summaryRecipient.title = valid[0];
-      } else {
-        summaryRecipient.textContent = `${valid[0]} +${valid.length - 1} más`;
-        summaryRecipient.title = valid.join(', ');
-      }
-    }
-
-    return { valid, invalid };
-  }
-
-  // Pequeña espera entre envíos (no bloquea la UI)
-  function sleep(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-  }
-
-  // Pinta la lista de resultados por destinatario tras un envío múltiple
-  function renderSendResults(results) {
-    const list = document.getElementById('send-results-list');
-    if (!list) return;
-
-    if (!results.length) {
-      list.classList.add('hidden');
-      list.innerHTML = '';
-      return;
-    }
-
-    list.innerHTML = results.map(r => `
-      <div class="flex items-center justify-between gap-3 px-3 py-2 text-xs ${r.ok ? 'bg-emerald-50/60' : 'bg-rose-50/60'}">
-        <div class="flex items-center gap-2 min-w-0">
-          <svg class="w-3.5 h-3.5 shrink-0 ${r.ok ? 'text-emerald-500' : 'text-rose-500'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            ${r.ok
-              ? '<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>'
-              : '<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>'}
-          </svg>
-          <span class="font-medium text-slate-700 truncate">${r.email}</span>
-        </div>
-        <span class="${r.ok ? 'text-emerald-700' : 'text-rose-700'} text-right shrink-0">${r.message}</span>
-      </div>
-    `).join('');
-
-    list.classList.remove('hidden');
-  }
-
-  // Toast trigger
-  function showToast(msg) {
-    const toast = document.getElementById('toast');
-    const toastMsg = document.getElementById('toast-message');
-    toastMsg.textContent = msg;
-    toast.classList.remove('translate-y-20', 'opacity-0');
-    toast.classList.add('translate-y-0', 'opacity-100');
-    setTimeout(() => {
-      toast.classList.add('translate-y-20', 'opacity-0');
-      toast.classList.remove('translate-y-0', 'opacity-100');
-    }, 2500);
-  }
-
-  // Result banner (success / error), shown above the footer
-  function showResult(type, message) {
-    resultBanner.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'bg-rose-50', 'border-rose-200', 'text-rose-800');
-    if (type === 'success') {
-      resultBanner.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
-    } else {
-      resultBanner.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
-    }
-    resultBanner.textContent = message;
-  }
-
-  // ---------------------------------------------------------------------
-  // Persistencia de borrador en localStorage
-  // ---------------------------------------------------------------------
-
-  // Recolecta el estado actual del formulario + variables + adjuntos
-  function getCurrentFormState() {
-    return {
-      destinatario: document.getElementById('destinatario').value,
-      asunto: document.getElementById('asunto').value,
-      idPlantilla: document.getElementById('idPlantilla').value,
-      idCiclo: document.getElementById('idCiclo').value,
-      idTransmision: document.getElementById('idTransmision').value,
-      variables: currentVariables,
-      attachmentsEnabled: attachmentToggle.checked,
-      attachments: currentAttachments,
-      savedAt: new Date().toISOString()
-    };
-  }
-
-  // Guarda el borrador actual en localStorage. Devuelve true/false según éxito.
-  function saveDraftToLocalStorage() {
-    try {
-      const state = getCurrentFormState();
-      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(state));
-      return true;
-    } catch (err) {
-      console.error('No se pudo guardar el borrador en localStorage:', err);
-      return false;
-    }
-  }
-
-  // Lee el borrador guardado, si existe. Devuelve null si no hay nada o falla el parseo.
-  function loadDraftFromLocalStorage() {
-    try {
-      const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
-      if (!raw) return null;
-      return JSON.parse(raw);
-    } catch (err) {
-      console.error('No se pudo leer el borrador de localStorage:', err);
-      return null;
-    }
-  }
-
-  // Elimina cualquier borrador guardado
-  function clearDraftFromLocalStorage() {
-    try {
-      localStorage.removeItem(DRAFT_STORAGE_KEY);
-    } catch (err) {
-      console.error('No se pudo eliminar el borrador de localStorage:', err);
-    }
-  }
-
-  // Aplica un borrador cargado a los campos del formulario, variables y adjuntos
-  function applyDraftState(state) {
-    if (!state) return;
-    document.getElementById('destinatario').value = state.destinatario ?? '';
-    document.getElementById('asunto').value = state.asunto ?? '';
-    document.getElementById('idPlantilla').value = state.idPlantilla ?? '';
-    document.getElementById('idCiclo').value = state.idCiclo ?? '';
-    document.getElementById('idTransmision').value = state.idTransmision ?? '';
-    currentVariables = Array.isArray(state.variables) ? state.variables : [];
-
-    // Compatibilidad con borradores antiguos (sin campos de adjuntos)
-    currentAttachments = Array.isArray(state.attachments) ? state.attachments : [];
-    renderRows();
-    setAttachmentUI(Boolean(state.attachmentsEnabled));
-  }
-
-  // Actualiza el pequeño indicador de estado junto al footer del formulario
-  function updateDraftStatusIndicator() {
-    const state = loadDraftFromLocalStorage();
-    if (state && state.savedAt && draftStatusText) {
-      const fecha = new Date(state.savedAt);
-      draftStatusText.textContent = `Borrador guardado localmente · ${fecha.toLocaleString()}`;
-    } else if (draftStatusText) {
-      draftStatusText.textContent = 'Validación de formato JSON activa';
-    }
-  }
-
-  // ---------------------------------------------------------------------
-  // Eventos: variables
-  // ---------------------------------------------------------------------
-
-  // Event delegation on container for live input edits & delete
-  container.addEventListener('input', (e) => {
-    const idx = e.target.getAttribute('data-idx');
-    const type = e.target.getAttribute('data-type');
-    if (idx !== null && type) {
-      currentVariables[idx][type] = e.target.value;
-      updateSync();
-    }
-  });
-
-  container.addEventListener('click', (e) => {
-    const targetBtn = e.target.closest('button[data-action="delete"]');
-    if (targetBtn) {
-      const idx = parseInt(targetBtn.getAttribute('data-idx'), 10);
-      currentVariables.splice(idx, 1);
-      renderRows();
-    }
-  });
-
-  // Add new variable row
-  document.getElementById('btn-add-variable').addEventListener('click', () => {
-    currentVariables.push({ field: "%nueva_variable%", value: "" });
-    renderRows();
-    setTimeout(() => {
-      const inputs = container.querySelectorAll('input[data-type="field"]');
-      if (inputs.length) inputs[inputs.length - 1].focus();
-    }, 50);
-  });
-
-  // Clear all rows
-  document.getElementById('btn-clear-all').addEventListener('click', () => {
-    if (confirm('¿Está seguro de eliminar todas las variables?')) {
-      currentVariables = [];
-      renderRows();
-    }
-  });
-
-  // ---------------------------------------------------------------------
-  // Eventos: adjuntos
-  // ---------------------------------------------------------------------
-
-  // Edición en vivo de una ruta (no re-renderiza para no perder el foco)
-  attachmentsList.addEventListener('input', (e) => {
-    const idx = e.target.getAttribute('data-att-idx');
-    if (idx !== null) {
-      currentAttachments[parseInt(idx, 10)] = e.target.value;
-      updateSync();
-    }
-  });
-
-  // Eliminar una fila
-  attachmentsList.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-action="delete-attachment"]');
-    if (btn) {
-      const idx = parseInt(btn.getAttribute('data-att-idx'), 10);
-      currentAttachments.splice(idx, 1);
-      renderAttachmentRows();
-    }
-  });
-
-  // Agregar una nueva fila de adjunto
-  document.getElementById('btn-add-attachment').addEventListener('click', () => {
-    currentAttachments.push('');
-    renderAttachmentRows();
-    setTimeout(() => {
-      const inputs = attachmentsList.querySelectorAll('input[data-att-idx]');
-      if (inputs.length) inputs[inputs.length - 1].focus();
-    }, 50);
-  });
-
-  // Vaciar todos los adjuntos
-  document.getElementById('btn-clear-attachments').addEventListener('click', () => {
-    if (currentAttachments.length === 0) return;
-    if (confirm('¿Está seguro de eliminar todos los adjuntos?')) {
-      currentAttachments = [];
-      renderAttachmentRows();
-    }
-  });
-
-  // Habilitar / deshabilitar la sección de adjuntos
-  attachmentToggle.addEventListener('change', (event) => {
-    setAttachmentUI(event.target.checked);
-  });
-
-  // ---------------------------------------------------------------------
-  // Eventos generales
-  // ---------------------------------------------------------------------
-
-  // Reset initial demo — también limpia el borrador guardado y los adjuntos
-  document.getElementById('btn-reset-demo').addEventListener('click', () => {
-    clearDraftFromLocalStorage();
-    currentVariables = JSON.parse(JSON.stringify(initialVariables));
-    currentAttachments = [];
-    document.getElementById('destinatario').value = "victorarango.dev@gmail.com";
-    document.getElementById('asunto').value = "Correo de prueba";
-    document.getElementById('idPlantilla').value = "846";
-    document.getElementById('idCiclo').value = "1234";
-    document.getElementById('idTransmision').value = "TEST001";
-    resultBanner.classList.add('hidden');
-    renderRows();
-    setAttachmentUI(false);
-    updateDraftStatusIndicator();
-    showToast("Datos restaurados y borrador local eliminado");
-  });
-
-  // Copy JSON to clipboard (variables + adjuntos)
-  document.getElementById('btn-copy-json').addEventListener('click', () => {
-    const jsonString = JSON.stringify({
-      messageFields: currentVariables,
-      attachments: getAttachmentsForPayload()
-    }, null, 2);
-    navigator.clipboard.writeText(jsonString).then(() => {
-      showToast("JSON copiado al portapapeles");
-    }).catch(() => {
-      showToast("Error al copiar");
-    });
-  });
-
-  // Keep summary card in sync with the basic fields
-  ['destinatario', 'idPlantilla', 'idCiclo', 'idTransmision'].forEach(id => {
-    document.getElementById(id).addEventListener('input', updateSync);
-  });
-
-  // Guardar Borrador — persiste el estado actual del formulario en localStorage
-  saveBtn.addEventListener('click', () => {
-    const to = document.getElementById('destinatario').value;
-    const subject = document.getElementById('asunto').value;
-    const templateId = document.getElementById('idPlantilla').value;
-    const idTransmision = document.getElementById('idTransmision').value;
-
-    if (!to || !subject || !templateId || !idTransmision) {
-      showResult('error', 'Complete los campos requeridos antes de guardar el borrador.');
-      return;
-    }
-
-    const ok = saveDraftToLocalStorage();
-    if (ok) {
-      showResult('success', 'Borrador guardado correctamente en este navegador.');
-      showToast('Borrador guardado en localStorage');
-      updateDraftStatusIndicator();
-    } else {
-      showResult('error', 'No se pudo guardar el borrador (almacenamiento no disponible).');
-    }
-  });
-
-  // Envía un único correo a un destinatario y devuelve un resultado normalizado
-  async function sendToRecipient(recipientEmail, basePayload) {
-    try {
-      const response = await fetch('/api/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...basePayload, to: recipientEmail })
-      });
-
-      const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        return { email: recipientEmail, ok: false, message: data.error || `Error (HTTP ${response.status})` };
-      }
-      return { email: recipientEmail, ok: true, message: 'Enviado' };
-    } catch (err) {
-      return { email: recipientEmail, ok: false, message: 'Error de comunicación' };
-    }
-  }
-
-  // REAL submission logic — soporta múltiples destinatarios y múltiples adjuntos
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    const subject = document.getElementById('asunto').value;
-    const templateId = document.getElementById('idPlantilla').value;
-    const idCycle = document.getElementById('idCiclo').value;
-    const idTransmision = document.getElementById('idTransmision').value;
-
-    const { valid: recipients, invalid: invalidRecipients } = parseRecipients(
-      document.getElementById('destinatario').value
-    );
-
-    if (recipients.length === 0 || !subject || !templateId || !idTransmision) {
-      showResult('error', recipients.length === 0
-        ? 'Ingrese al menos un destinatario válido antes de enviar.'
-        : 'Complete los campos requeridos antes de enviar.');
-      return;
-    }
-
-    // Si el switch de adjuntos está activo pero hay filas vacías, se ignoran
-    // (getAttachmentsForPayload ya las filtra). Se avisa en el resumen.
-    const attachments = getAttachmentsForPayload();
-
-    resultBanner.classList.add('hidden');
-    renderSendResults([]);
-
-    const originalText = submitBtn.innerHTML;
-    submitBtn.disabled = true;
-    submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
-
-    const setSendingLabel = (current, total) => {
-      submitBtn.innerHTML = `
-        <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
-          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-        </svg>
-        Enviando ${current} de ${total}...
-      `;
-    };
-
-    const basePayload = {
-      subject,
-      templateId,
-      idCycle,
-      idTransmision,
-      messageFields: currentVariables,
-      attachments : currentAttachments
-    };
-
-    const results = [];
-
-    // Envío secuencial: uno a la vez, con una pequeña pausa entre cada uno.
-    // Esto evita saturar la API y permite mostrar progreso real ("2 de 5...").
-    for (let i = 0; i < recipients.length; i++) {
-      setSendingLabel(i + 1, recipients.length);
-      const result = await sendToRecipient(recipients[i], basePayload);
-      results.push(result);
-      renderSendResults(results);
-      if (i < recipients.length - 1) await sleep(SEND_DELAY_MS);
-    }
-
-    const successCount = results.filter(r => r.ok).length;
-    const failureCount = results.length - successCount;
-
-    let summaryMsg = `${successCount} de ${results.length} correo(s) enviado(s) correctamente.`;
-    if (attachments.length > 0) {
-      summaryMsg += ` Adjuntos por correo: ${attachments.length}.`;
-    }
-    if (invalidRecipients.length > 0) {
-      summaryMsg += ` Se omitieron ${invalidRecipients.length} correo(s) inválido(s): ${invalidRecipients.join(', ')}.`;
-    }
-
-    showResult(failureCount === 0 ? 'success' : 'error', summaryMsg);
-    showToast(failureCount === 0
-      ? `¡${successCount} correo(s) enviado(s) exitosamente!`
-      : `${successCount} enviados, ${failureCount} con error`);
-
-    submitBtn.disabled = false;
-    submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
-    submitBtn.innerHTML = originalText;
-  });
-
-  // Al cargar la página: si existe un borrador guardado, se restaura automáticamente
-  const savedDraft = loadDraftFromLocalStorage();
-  if (savedDraft) {
-    applyDraftState(savedDraft);
-    showToast('Se cargó un borrador guardado anteriormente');
-  } else {
-    // Initial render (sin borrador previo)
-    renderRows();
-    renderAttachmentRows();
-  }
-  updateDraftStatusIndicator();
-
-
-  document.getElementById('btn-load-template').addEventListener('click', async () => {
-  const value = document.getElementById('idPlantilla').value.trim();
+/* =====================================================================
+ * Eventos: botón "Cargar variables"
+ * ===================================================================== */
+
+$('btn-load-template').addEventListener('click', async () => {
+  const value = $('idPlantilla').value.trim();
   if (!value || !/^\d+$/.test(value)) {
     showResult('error', 'Ingrese un TemplateId numérico válido.');
     return;
@@ -1071,6 +908,212 @@ document.getElementById('idPlantilla').addEventListener('input', (e) => {
   showResult('success', `Template ${value} cargado: ${result.variables.length} variable(s).`);
 });
 
-</script>
+/* =====================================================================
+ * Eventos: reset demo
+ * ===================================================================== */
 
-</Layout>
+$('btn-reset-demo').addEventListener('click', () => {
+  clearDraftFromLocalStorage();
+  currentVariables = [
+    { field: "%ncredito%", value: "123456" },
+    { field: "%nombre_cliente%", value: "Carlos Mendoza" },
+    { field: "%monto_total%", value: "$450,000 COP" }
+  ];
+  currentAttachments = [];
+  setTemplateName('Pruebas');
+
+  $('destinatario').value  = "victorarango.dev@gmail.com";
+  $('asunto').value        = "Correo de prueba";
+  $('idPlantilla').value   = "846";
+  $('idCiclo').value       = "1234";
+  $('idTransmision').value = "TEST001";
+
+  resultBanner.classList.add('hidden');
+  renderRows();
+  setAttachmentUI(false);
+  updateDraftStatusIndicator();
+  showToast("Datos restaurados y borrador local eliminado");
+});
+
+/* =====================================================================
+ * Eventos: copiar JSON
+ * ===================================================================== */
+
+$('btn-copy-json').addEventListener('click', () => {
+  const jsonString = JSON.stringify({
+    messageFields: currentVariables,
+    attachments: getAttachmentsForPayload()
+  }, null, 2);
+
+  navigator.clipboard.writeText(jsonString)
+    .then(() => showToast("JSON copiado al portapapeles"))
+    .catch(() => showToast("Error al copiar"));
+});
+
+/* =====================================================================
+ * Eventos: inputs generales → sync
+ * ===================================================================== */
+
+['destinatario', 'idPlantilla', 'idCiclo', 'idTransmision'].forEach((id) => {
+  $(id).addEventListener('input', updateSync);
+});
+
+/* =====================================================================
+ * Guardar borrador
+ * ===================================================================== */
+
+saveBtn.addEventListener('click', () => {
+  // ✅ cancelar cualquier fetch pendiente para no pisar variables después
+  clearTimeout(templateDebounceTimer);
+
+  const to         = $('destinatario').value;
+  const subject    = $('asunto').value;
+  const templateId = $('idPlantilla').value;
+  const idTrans    = $('idTransmision').value;
+
+  if (!to || !subject || !templateId || !idTrans) {
+    showResult('error', 'Complete los campos requeridos antes de guardar el borrador.');
+    return;
+  }
+
+  if (saveDraftToLocalStorage()) {
+    showResult('success', 'Borrador guardado correctamente en este navegador.');
+    showToast('Borrador guardado en localStorage');
+    updateDraftStatusIndicator();
+  } else {
+    showResult('error', 'No se pudo guardar el borrador (almacenamiento no disponible).');
+  }
+});
+
+/* =====================================================================
+ * Envío: helpers
+ * ===================================================================== */
+
+async function sendToRecipient(recipientEmail, basePayload) {
+  try {
+    const response = await fetch('/api/send', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...basePayload, to: recipientEmail })
+    });
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      return { email: recipientEmail, ok: false, message: data.error || `Error (HTTP ${response.status})` };
+    }
+    return { email: recipientEmail, ok: true, message: 'Enviado' };
+  } catch {
+    return { email: recipientEmail, ok: false, message: 'Error de comunicación' };
+  }
+}
+
+/* =====================================================================
+ * Envío: submit principal
+ * ===================================================================== */
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  // ✅ cancelar debounce pendiente antes de leer/escribir variables
+  clearTimeout(templateDebounceTimer);
+
+  const subject    = $('asunto').value;
+  const templateId = $('idPlantilla').value;
+  const idCycle    = $('idCiclo').value;
+  const idTrans    = $('idTransmision').value;
+
+  const { valid: recipients, invalid: invalidRecipients } =
+    parseRecipients($('destinatario').value);
+
+  if (recipients.length === 0 || !subject || !templateId || !idTrans) {
+    showResult('error', recipients.length === 0
+      ? 'Ingrese al menos un destinatario válido antes de enviar.'
+      : 'Complete los campos requeridos antes de enviar.');
+    return;
+  }
+
+  const attachments = getAttachmentsForPayload();
+  if (attachmentToggle.checked && attachments.length === 0) {
+    showToast('El switch de adjuntos está activo pero no hay rutas válidas.');
+  }
+
+  resultBanner.classList.add('hidden');
+  renderSendResults([]);
+
+  const originalHTML = submitBtn.innerHTML;
+  submitBtn.disabled = true;
+  submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+
+  const setSendingLabel = (current, total) => {
+    submitBtn.innerHTML = `
+      <svg class="animate-spin -ml-1 mr-2 h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+      </svg>
+      Enviando ${current} de ${total}...`;
+  };
+
+  const basePayload = {
+    subject,
+    templateId,
+    idCycle,
+    idTransmision: idTrans,
+    messageFields: currentVariables,
+    attachments   // ✅ usa la lista filtrada, no currentAttachments
+  };
+
+  const results = [];
+
+  try {
+    for (let i = 0; i < recipients.length; i++) {
+      setSendingLabel(i + 1, recipients.length);
+      const result = await sendToRecipient(recipients[i], basePayload);
+      results.push(result);
+      renderSendResults(results);
+      if (i < recipients.length - 1) await sleep(SEND_DELAY_MS);
+    }
+
+    const successCount = results.filter((r) => r.ok).length;
+    const failureCount = results.length - successCount;
+
+    let summaryMsg = `${successCount} de ${results.length} correo(s) enviado(s) correctamente.`;
+    if (attachments.length > 0) {
+      summaryMsg += ` Adjuntos por correo: ${attachments.length}.`;
+    }
+    if (invalidRecipients.length > 0) {
+      summaryMsg += ` Se omitieron ${invalidRecipients.length} correo(s) inválido(s): ${invalidRecipients.join(', ')}.`;
+    }
+
+    showResult(failureCount === 0 ? 'success' : 'error', summaryMsg);
+    showToast(failureCount === 0
+      ? `¡${successCount} correo(s) enviado(s) exitosamente!`
+      : `${successCount} enviados, ${failureCount} con error`);
+  } catch (err) {
+    showResult('error', 'Error inesperado durante el envío. Intente nuevamente.');
+    console.error(err);
+  } finally {
+    // ✅ garantiza restaurar el botón aunque haya excepción
+    submitBtn.disabled = false;
+    submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+    submitBtn.innerHTML = originalHTML;
+  }
+});
+
+/* =====================================================================
+ * INIT
+ * ===================================================================== */
+
+(function init() {
+  const savedDraft = loadDraftFromLocalStorage();
+  if (savedDraft) {
+    applyDraftState(savedDraft);
+    showToast('Se cargó un borrador guardado anteriormente');
+  } else {
+    setTemplateName('Pruebas');
+    renderRows();
+    renderAttachmentRows();
+  }
+  updateDraftStatusIndicator();
+})();
+</script>
+</AppLayout>

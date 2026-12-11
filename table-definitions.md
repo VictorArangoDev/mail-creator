@@ -21,7 +21,7 @@ Configuración declarativa de las tablas que **DB Promote** puede comparar (TEST
 ## Reglas importantes
 
 - ⚠️ Toda tabla nueva que se quiera comparar **debe registrarse** en `TABLE_DEFINITIONS`.
-- ⚠️ Los nombres de tabla y columnas (`tableName`, `keyColumn`, `valueColumns`, `filterColumn`, `compositeKeys`, `insertColumns`) deben coincidir **exactamente** con el schema de SQL Server. Si el schema cambia, este archivo debe actualizarse.
+- ⚠️ Los nombres de tabla y columnas (`tableName`, `keyColumn`, `valueColumns`, `filterColumn`, `compositeKeys`, `insertColumns`) deben coincidir **exactamente** con el schema de SQL Server. Si el schema cambia, este archivo debe actualizarse - "en la columna  `insertColumns` si o si deben ir las columnas NOT-NULL".
 - Los nombres de servidor, base de datos y prefijos de linked server están en `src/domain/config/instances.ts`.
 
 ---

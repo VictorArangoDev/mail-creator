@@ -23,9 +23,9 @@ export const POST: APIRoute = async ({ request }) => {
       emailInfo: {
         clientMessageId: null,
         clientMailingId: null,
-        subject,
+        subject: "Cuentas de Cobro Leasing Bancolombia",
         sender: "notificaciones@cadenaemail.com",
-        mask: "Cadena",
+        mask: "Leasing Bancolombia",
         recipient: to,
         htmlbody: String(templateId),
         messageFields: messageFields,

@@ -1,8 +1,8 @@
 ---
-import Layout from "../layout/Layout.astro";
+import AppLayout from "../components/dbvisualizer/ui/appLayout.astro";
 import EmailBuilder from "../modules/email-builder/ui/EmailBuilder";
 ---
 
-<Layout title="Email creator">
+<AppLayout title="Email creator" width="w-full">
   <EmailBuilder client:only="react" />
-</Layout>
+</AppLayout>

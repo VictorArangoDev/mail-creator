@@ -158,10 +158,6 @@ export class GenerateSqlUseCase {
         `    IF @@TRANCOUNT > 0\n` +
         `        ROLLBACK TRANSACTION;\n` +
         `\n` +
-        // `    DECLARE @ErrMsg NVARCHAR(4000) = ERROR_MESSAGE();\n` +
-        // `    DECLARE @ErrSev INT = ERROR_SEVERITY();\n` +
-        // `    DECLARE @ErrState INT = ERROR_STATE();\n` +
-        // `    RAISERROR(@ErrMsg, @ErrSev, @ErrState);\n` +
         `    RETURN;\n` +
         `END CATCH;`
       );
