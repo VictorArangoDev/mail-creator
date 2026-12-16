@@ -1,14 +1,20 @@
 import type { APIRoute } from 'astro';
-import { getSessionCookie } from '../../../auth/infrastructure/session/sessionStore';
+import { resolveActiveSession } from '../../../auth/application/resolveActiveSession';
+import { getSessionExpirationState } from '../../../auth/infrastructure/session/sessionStore';
 
-export const GET: APIRoute = async ({ cookies }) => {
-  const session = getSessionCookie(cookies);
-  if (!session || session.expiresAt <= Date.now()) {
+export const GET: APIRoute = async ({ cookies, url }) => {
+  const session = await resolveActiveSession(cookies, url.protocol === 'https:');
+  if (!session) {
     return new Response(JSON.stringify({ user: null }), {
       status: 401, headers: { 'Content-Type': 'application/json' },
     });
   }
-  return new Response(JSON.stringify({ user: session.user }), {
+  const { expiresAt, remainingMs } = getSessionExpirationState(session);
+  return new Response(JSON.stringify({
+    user: session.user,
+    expiresAt,
+    remainingSeconds: Math.floor(remainingMs / 1000),
+  }), {
     status: 200, headers: { 'Content-Type': 'application/json' },
   });
 };

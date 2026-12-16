@@ -19,12 +19,65 @@ async function readJsonSafe(res: Response): Promise<any> {
   }
 }
 
+interface PasswordInputProps {
+  placeholder: string;
+  value: string;
+  onChange: (value: string) => void;
+  visible: boolean;
+  onToggle: () => void;
+  autoComplete?: string;
+}
+
+export function PasswordInput({
+  placeholder,
+  value,
+  onChange,
+  visible,
+  onToggle,
+  autoComplete,
+}: PasswordInputProps) {
+  return (
+    <div className="relative">
+      <input
+        type={visible ? 'text' : 'password'}
+        required
+        placeholder={placeholder}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        autoComplete={autoComplete}
+        className="w-full px-3 py-2 pr-10 border rounded-lg"
+      />
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+        aria-pressed={visible}
+        title={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+        className="absolute inset-y-0 right-0 flex items-center px-3 text-slate-500 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-r-lg"
+      >
+        {visible ? (
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M3 3l18 18M10.584 10.587a2 2 0 002.828 2.83M9.363 5.365A9.466 9.466 0 0112 5c4.478 0 8.268 2.943 9.542 7a9.97 9.97 0 01-1.563 3.029m-2.14 2.14A9.455 9.455 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.97 9.97 0 012.642-4.362" />
+          </svg>
+        ) : (
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        )}
+      </button>
+    </div>
+  );
+}
+
 export function LoginForm() {
   const [step, setStep] = useState<Step>('login');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [code, setCode] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  const [showNewPassword, setShowNewPassword] = useState(false);
   const [challengeToken, setChallengeToken] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -35,6 +88,8 @@ export function LoginForm() {
     setChallengeToken(null);
     setCode('');
     setNewPassword('');
+    setShowPassword(false);
+    setShowNewPassword(false);
     setError(null);
     setMessage(null);
   };
@@ -108,8 +163,15 @@ export function LoginForm() {
 
       {step === 'login' && (
         <form onSubmit={handleLogin} className="space-y-4">
-          <input type="text" required placeholder="Usuario" value={username} onChange={e => setUsername(e.target.value)} className="w-full px-3 py-2 border rounded-lg" />
-          <input type="password" required placeholder="Contraseña" value={password} onChange={e => setPassword(e.target.value)} className="w-full px-3 py-2 border rounded-lg" />
+          <input type="text" required placeholder="Usuario" value={username} onChange={e => setUsername(e.target.value)} autoComplete="username" className="w-full px-3 py-2 border rounded-lg" />
+          <PasswordInput
+            placeholder="Contraseña"
+            value={password}
+            onChange={setPassword}
+            visible={showPassword}
+            onToggle={() => setShowPassword((prev) => !prev)}
+            autoComplete="current-password"
+          />
           <button type="submit" disabled={loading} className="w-full bg-blue-600 text-white py-2.5 rounded-lg font-medium disabled:opacity-50">
             {loading ? 'Ingresando...' : 'Iniciar sesión'}
           </button>
@@ -132,7 +194,14 @@ export function LoginForm() {
       {step === 'password-change' && (
         <form onSubmit={handlePasswordChange} className="space-y-4">
           <p className="text-sm text-slate-600">Debes cambiar tu contraseña antes de continuar:</p>
-          <input type="password" required placeholder="Nueva contraseña" value={newPassword} onChange={e => setNewPassword(e.target.value)} className="w-full px-3 py-2 border rounded-lg" />
+          <PasswordInput
+            placeholder="Nueva contraseña"
+            value={newPassword}
+            onChange={setNewPassword}
+            visible={showNewPassword}
+            onToggle={() => setShowNewPassword((prev) => !prev)}
+            autoComplete="new-password"
+          />
           <button type="submit" disabled={loading} className="w-full bg-blue-600 text-white py-2.5 rounded-lg font-medium disabled:opacity-50">
             {loading ? 'Guardando...' : 'Cambiar contraseña'}
           </button>
