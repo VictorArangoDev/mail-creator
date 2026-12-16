@@ -31,7 +31,7 @@ const tools: Tool[] = [
 		labelButton: "Abrir Editor",
 		href: "/email-creator",
 		theme: "blue",
-		enabled: true,
+		enabled: false,
 	},
 	{
 		id: "email-test",
@@ -56,9 +56,23 @@ const tools: Tool[] = [
 		functionDescription: ["Diff visual SQL", "Auditoría Segura"],
 		labelButton: "Acceder a DB Promote",
 		href: "/db-compare",
-		theme: "amber",
+		theme: "blue",
 		enabled: true,
 	},
+	{
+        id: "pdf-comparator",
+        icon: "picture_as_pdf",
+        label: "PDF-Comparator",
+        status: "Documentos y QA",
+        text: "Comparación visual y de texto entre versiones de archivos PDF para detectar cambios, adiciones                   y eliminaciones.",
+        platform: "Diff Tool",
+        functionDescription: ["Diff visual PDF", "Revisión rápida"],
+        labelButton: "Acceder a PDF-Comparator",
+        // href: "/pdf-compare",
+        href: "#",
+        theme: "amber",
+        enabled: true,
+    },
 	{
 		id: "roadmap",
 		icon: "html",
@@ -74,7 +88,7 @@ const tools: Tool[] = [
 		theme: "slate",
 		enabled: true,
 		type: "roadmap",
-	},
+	}
 ];
 ---
 
