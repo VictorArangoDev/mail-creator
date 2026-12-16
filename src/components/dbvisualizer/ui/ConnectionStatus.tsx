@@ -62,6 +62,7 @@ function EnvPill({ env, fallbackLabel, loading, accentDotClass }: EnvPillProps) 
         </span>
       </div>
 
+
       <div
         role="tooltip"
         className="pointer-events-none opacity-0 translate-y-1 scale-95 group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 transition-all duration-200 ease-out absolute right-0 top-full mt-2 z-50 w-52 rounded-xl border border-[#DDE4E8] bg-white/95 backdrop-blur-sm p-2.5 text-left shadow-lg hidden sm:block"
@@ -90,9 +91,7 @@ function EnvPill({ env, fallbackLabel, loading, accentDotClass }: EnvPillProps) 
           {env?.label && (
             <div className="flex items-center justify-between gap-2">
               <span className="text-slate-400">Instancia</span>
-              <span className="font-mono text-[10px] text-[#0F1A1F] truncate">
                 {env.label}
-              </span>
             </div>
           )}
 
