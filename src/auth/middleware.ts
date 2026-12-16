@@ -1,13 +1,5 @@
 import { defineMiddleware } from 'astro:middleware';
-import {
-  clearSessionCookie,
-  getSessionCookie,
-  hasSessionCookie,
-  setSessionCookie,
-  withRefreshLock,
-  type SessionData,
-} from './infrastructure/session/sessionStore';
-import { SsoAuthRepository } from './infrastructure/repositories/SsoAuthRepository';
+import { resolveActiveSession } from './application/resolveActiveSession';
 
 const PUBLIC_ASSET_PREFIXES = ['/_astro/', '/fonts/', '/icons/', '/rive/'];
 const PUBLIC_EXACT_ASSETS = new Set(['/favicon.ico', '/favicon.svg', '/logo.png']);
@@ -49,63 +41,18 @@ function rejectUnauthenticated(context: Parameters<Parameters<typeof defineMiddl
   return res;
 }
 
-async function tryRefreshSession(
-  cookies: Parameters<Parameters<typeof defineMiddleware>[0]>[0]['cookies'],
-  session: SessionData,
-  isHttps: boolean,
-): Promise<SessionData | null> {
-  if (!session.refreshToken) return null;
-  try {
-    return await withRefreshLock(session.user.id, async () => {
-      const repo = new SsoAuthRepository();
-      const tokens = await repo.refresh(session.refreshToken);
-      const freshUser = await repo.getUserInfo(tokens.accessToken);
-      const updated: SessionData = {
-        accessToken: tokens.accessToken,
-        refreshToken: tokens.refreshToken,
-        expiresAt: Date.now() + tokens.expiresIn * 1000,
-        user: {
-          id: freshUser.id,
-          username: freshUser.username,
-          email: freshUser.email,
-          fullName: freshUser.fullName,
-          roles: freshUser.roles,
-          permissions: freshUser.permissions,
-        },
-      };
-      setSessionCookie(cookies, updated, { secure: isHttps });
-      return updated;
-    });
-  } catch {
-    return null;
-  }
-}
-
 export const onRequest = defineMiddleware(async (context, next) => {
   const { pathname } = context.url;
   context.locals.user = null;
 
   if (isPublicPath(pathname)) return next();
 
-  let session = getSessionCookie(context.cookies);
+  const session = await resolveActiveSession(
+    context.cookies,
+    context.url.protocol === 'https:',
+  );
   if (!session) {
-    if (hasSessionCookie(context.cookies)) {
-      clearSessionCookie(context.cookies);
-    }
     return rejectUnauthenticated(context);
-  }
-
-  if (session.expiresAt <= Date.now()) {
-    const refreshed = await tryRefreshSession(
-      context.cookies,
-      session,
-      context.url.protocol === 'https:',
-    );
-    if (!refreshed) {
-      clearSessionCookie(context.cookies);
-      return rejectUnauthenticated(context);
-    }
-    session = refreshed;
   }
 
   context.locals.user = session.user;

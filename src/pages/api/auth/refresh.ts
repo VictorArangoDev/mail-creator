@@ -1,7 +1,11 @@
 import type { APIRoute } from 'astro';
 import { SsoAuthRepository } from '../../../auth/infrastructure/repositories/SsoAuthRepository';
 import {
-  getSessionCookie, setSessionCookie, clearSessionCookie, withRefreshLock,
+  getSessionCookie,
+  setSessionCookie,
+  clearSessionCookie,
+  resolveTokenExpiresAt,
+  withRefreshLock,
 } from '../../../auth/infrastructure/session/sessionStore';
 
 export const POST: APIRoute = async ({ cookies, url }) => {
@@ -20,7 +24,7 @@ export const POST: APIRoute = async ({ cookies, url }) => {
       setSessionCookie(cookies, {
         accessToken: tokens.accessToken,
         refreshToken: tokens.refreshToken,
-        expiresAt: Date.now() + tokens.expiresIn * 1000,
+        expiresAt: resolveTokenExpiresAt(tokens.accessToken, tokens.expiresIn),
         user: {
           id: freshUser.id, username: freshUser.username, email: freshUser.email,
           fullName: freshUser.fullName, roles: freshUser.roles, permissions: freshUser.permissions,

@@ -1,4 +1,5 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
+import { decodeJwtTimestamps } from '../jwt/jwtValidator';
 
 const ALGORITHM = 'aes-256-gcm';
 
@@ -89,6 +90,39 @@ export function getSessionCookie(cookies: any): SessionData | null {
 
 export function clearSessionCookie(cookies: any): void {
   cookies.delete(getSessionCookieName(), { path: '/' });
+}
+
+export function resolveTokenExpiresAt(
+  accessToken: string,
+  expiresInSeconds?: number,
+  now = Date.now(),
+): number {
+  const timestamps = decodeJwtTimestamps(accessToken);
+  const jwtExpMs = timestamps?.exp !== undefined ? timestamps.exp * 1000 : undefined;
+  if (typeof expiresInSeconds === 'number' && Number.isFinite(expiresInSeconds)) {
+    const expiresInMs = now + expiresInSeconds * 1000;
+    return jwtExpMs !== undefined ? Math.min(expiresInMs, jwtExpMs) : expiresInMs;
+  }
+  return jwtExpMs ?? now + 900 * 1000;
+}
+
+export function getSessionExpirationState(
+  session: SessionData,
+  now = Date.now(),
+): {
+  expiresAt: number;
+  remainingMs: number;
+  isExpired: boolean;
+} {
+  const timestamps = decodeJwtTimestamps(session.accessToken);
+  const jwtExpMs = timestamps?.exp !== undefined ? timestamps.exp * 1000 : undefined;
+  const expiresAt = jwtExpMs !== undefined ? Math.min(session.expiresAt, jwtExpMs) : session.expiresAt;
+  const remainingMs = Math.max(0, expiresAt - now);
+  return {
+    expiresAt,
+    remainingMs,
+    isExpired: expiresAt <= now,
+  };
 }
 
 /**
