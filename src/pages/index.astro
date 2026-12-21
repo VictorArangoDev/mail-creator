@@ -1,9 +1,8 @@
 ---
-import Layout from "../layout/Layout.astro";
 import Container from "../components/container.astro";
-import Header from "../components/Header.astro";
 import Loader from "../components/Loader.astro";
 import Cards from "../components/cards.astro";
+import AppLayout from "../components/dbvisualizer/ui/appLayout.astro";
 
 type Tool = {
 	id: string;
@@ -32,7 +31,8 @@ const tools: Tool[] = [
 		labelButton: "Abrir Editor",
 		href: "/email-creator",
 		theme: "blue",
-		enabled: true,
+		enabled: false,
+
 	},
 	{
 		id: "email-test",
@@ -57,10 +57,26 @@ const tools: Tool[] = [
 		functionDescription: ["Diff visual SQL", "Auditoría Segura"],
 		labelButton: "Acceder a DB Promote",
 		href: "/db-compare",
-		theme: "amber",
+
+		theme: "blue",
 		enabled: true,
 	},
 	{
+        id: "pdf-comparator",
+        icon: "picture_as_pdf",
+        label: "PDF-Comparator",
+        status: "Documentos y QA",
+        text: "Comparación visual y de texto entre versiones de archivos PDF para detectar cambios, adiciones                   y eliminaciones.",
+        platform: "Diff Tool",
+        functionDescription: ["Diff visual PDF", "Revisión rápida"],
+        labelButton: "Acceder a PDF-Comparator",
+        // href: "/pdf-compare",
+        href: "#",
+        theme: "amber",
+        enabled: true,
+    },
+	{
+
 		id: "roadmap",
 		icon: "html",
 		label: "Próximas Herramientas",
@@ -75,7 +91,8 @@ const tools: Tool[] = [
 		theme: "slate",
 		enabled: true,
 		type: "roadmap",
-	},
+	}
+
 ];
 ---
 
@@ -97,9 +114,7 @@ const tools: Tool[] = [
 <div class="preloader">
 	<Loader />
 </div>
-<Layout title="Tools">
-	<Header />
-
+<AppLayout title="Tools" width="max-w-7xl" items={[]} isDbPromotore={false}>
 	<Container>
 		<section aria-labelledby="tools-grid-heading" data-purpose="tools-collection">
 			<h2 class="sr-only" id="tools-grid-heading">
@@ -114,7 +129,7 @@ const tools: Tool[] = [
 			</div>
 		</section>
 	</Container>
-</Layout>
+</AppLayout>
 
 
 <script is:inline>
