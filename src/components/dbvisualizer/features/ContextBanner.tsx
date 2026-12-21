@@ -19,7 +19,7 @@ export function ContextBanner() {
             <div>
               <h3 className="text-sm font-bold text-slate-800">Selecciona un contexto</h3>
               <p className="text-xs text-slate-500">
-                Elige Customer → Product → (opcional) SubProduct / Resource
+                Elige Customer → Product → (opcional) SubProduct
               </p>
             </div>
           </div>
